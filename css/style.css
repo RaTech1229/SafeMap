@@ -42,3 +42,36 @@ main {
 .navbar a:hover {
   color: red 
  }
+
+ .actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 24px 0 40px;
+}
+
+.button {
+  padding: 14px 20px;
+  border-radius: 8px;
+  background: #b3261e;
+  color: white;
+  text-decoration: none;
+}
+
+.button-light {
+  background: white;
+  color: #0f2342;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.card {
+  padding: 20px;
+  border-radius: 8px;
+  background: white;
+  color: #0f2342;
+}

@@ -75,3 +75,24 @@ main {
   background: white;
   color: #0f2342;
 }
+
+.form {
+  max-width: 400px;
+  margin: 24px auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+input {
+  padding: 12px;
+  border: 1px solid #6b7280;
+  border-radius: 8px;
+  font: inherit;
+}
+
+button {
+  border: none;
+  font: inherit;
+  cursor: pointer;
+}

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin | SafeMap</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    
+  <header class="navbar">
+    <a class="logo" href="/index.html">SafeMap</a>
+  <nav class="nav-links">
+  <a href="/admin/dashboard.html">Dashboard</a>
+  <a href="/map.html">Map</a>
+  <a href="/index.html">Log out</a>
+</nav>
+  </header>
+
+ <main>
+  <h1>Admin dashboard</h1>
+  <p id="summary"></p>
+
+  <div class="card table-box">
+    <table>
+      <thead>
+        <tr>
+          <th>Report</th>
+          <th>Category</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody id="report-rows"></tbody>
+    </table>
+  </div>
+</main> 
+
+<script src="/js/admin.js"></script>
+</body>
+</html>

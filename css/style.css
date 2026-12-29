@@ -96,3 +96,24 @@ button {
   font: inherit;
   cursor: pointer;
 }
+
+.status {
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.pending {
+  background: #ffe2a8;
+  color: #573a00;
+}
+
+.verified {
+  background: #dbe7ff;
+  color: #123a7a;
+}
+
+.resolved {
+  background: #1bd24f;
+  color: #071f04;
+}

@@ -22,6 +22,30 @@
   <p id="summary"></p>
   <p id="message" role="status"></p>
 
+  <div class="filters">
+  <input type="search" id="search" placeholder="Search reports" aria-label="Search reports">
+  <select id="category-filter" aria-label="Filter by category">
+    <option value="">All categories</option>
+    <option value="flood">Flood</option>
+    <option value="flash_flood">Flash Flood</option>
+    <option value="road_accident">Road Accident</option>
+    <option value="landslide">Landslide</option>
+    <option value="fallen_tree">Fallen Tree</option>
+    <option value="fire">Fire</option>
+    <option value="infrastructure_damage">Infrastructure Damage</option>
+    <option value="other_emergency">Other Emergency</option>
+  </select>
+  <select id="status-filter" aria-label="Filter by status">
+  <option value="">All statuses</option>
+  <option value="pending">Pending</option>
+  <option value="needs_correction">Needs correction</option>
+  <option value="verified">Verified</option>
+  <option value="rejected">Rejected</option>
+  <option value="resolved">Resolved</option>
+  <option value="withdrawn">Withdrawn</option>
+</select>
+</div>
+
   <div class="card table-box">
     <table>
       <thead>
@@ -43,6 +67,7 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="/js/supabase.js"></script>
 <script src="/js/photos.js"></script>
+<script src="/js/filters.js"></script>
 <script src="/js/guard.js"></script>
 <script src="/js/admin.js"></script>
 </body>

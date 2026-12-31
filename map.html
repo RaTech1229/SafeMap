@@ -19,6 +19,21 @@
   <main>
     <h1>Incident map</h1>
     <p id="message" role="status">Loading reports...</p>
+    <div class="filters">
+  <input type="search" id="search" placeholder="Search reports" aria-label="Search reports">
+  <select id="category-filter" aria-label="Filter by category">
+    <option value="">All categories</option>
+    <option value="flood">Flood</option>
+    <option value="flash_flood">Flash Flood</option>
+    <option value="road_accident">Road Accident</option>
+    <option value="landslide">Landslide</option>
+    <option value="fallen_tree">Fallen Tree</option>
+    <option value="fire">Fire</option>
+    <option value="infrastructure_damage">Infrastructure Damage</option>
+    <option value="other_emergency">Other Emergency</option>
+  </select>
+</div>
+
     <div id="map" class="map map-large"></div>
     <div id="legend" class="legend"></div>
     <p>An empty area doesn't mean it's safe. It only means there are no verified reports there.</p>
@@ -28,6 +43,7 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="/js/supabase.js"></script>
 <script src="/js/photos.js"></script>
+<script src="/js/filters.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="/js/map.js"></script>
 </body>

@@ -84,8 +84,17 @@ function makeRow(report) {
   return row;
 }
 
+let allReports = [];
+
+function showRows() {
+  rows.replaceChildren(); // clear the old rows
+  for (const report of allReports.filter(matchesFilters)) {
+    rows.append(makeRow(report));
+  }
+}
+
 async function loadReports() {
-  const { data: reports, error } = await db
+  const { data, error } = await db
     .from("incident_reports")
     .select("photo_path, id, title, category, description, incident_at, latitude, longitude, status")
     .order("created_at", { ascending: false });
@@ -96,13 +105,13 @@ async function loadReports() {
     return;
   }
 
-  const count = (status) => reports.filter((report) => report.status === status).length;
+  allReports = data;
+
+  const count = (status) => allReports.filter((report) => report.status === status).length;
   summary.textContent = `${count("pending")} need review. ${count("verified")} verified. ${count("resolved")} resolved.`;
 
-  rows.replaceChildren(); // clear the old rows
-  for (const report of reports) {
-    rows.append(makeRow(report));
-  }
+  showRows();
 }
 
+onFilterChange(showRows);
 loadReports();

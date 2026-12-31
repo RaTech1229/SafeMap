@@ -210,3 +210,10 @@ th, td {
 button:disabled {
   opacity: 0.6;
 }
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+}

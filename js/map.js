@@ -51,10 +51,40 @@ function makePopup(report) {
   return box;
 }
 
+const pins = L.layerGroup().addTo(map); // holds the pins so we can clear them
+let allReports = [];
+
+function showPins() {
+  const visible = allReports.filter(matchesFilters);
+  message.textContent = `Showing ${visible.length} of ${allReports.length} verified reports`;
+
+  pins.clearLayers();
+  for (const report of visible) {
+    const popup = makePopup(report);
+    const pin = L.circleMarker([report.latitude, report.longitude], {
+      radius: 11,
+      color: "white",
+      weight: 3,
+      fillColor: categories[report.category].color,
+      fillOpacity: 1,
+    })
+      .bindPopup(popup)
+      .addTo(pins);
+
+    // Load the photo only when someone first opens the popup
+    if (report.photo_path) {
+      pin.once("popupopen", async function () {
+        await addPhoto(popup, report.photo_path);
+        pin.getPopup().update();
+      });
+    }
+  }
+}
+
 async function loadReports() {
-  const { data: reports, error } = await db
+  const { data, error } = await db
     .from("incident_reports")
-   .select("photo_path, title, category, description, incident_at, latitude, longitude")
+    .select("photo_path, title, category, description, incident_at, latitude, longitude")
     .eq("status", "verified");
 
   if (error) {
@@ -63,28 +93,9 @@ async function loadReports() {
     return;
   }
 
-  message.textContent = `Verified reports: ${reports.length}`;
-
-  for (const report of reports) {
-  const popup = makePopup(report);
-  const pin = L.circleMarker([report.latitude, report.longitude], {
-    radius: 11,
-    color: "white",
-    weight: 3,
-    fillColor: categories[report.category].color,
-    fillOpacity: 1,
-  })
-    .bindPopup(popup)
-    .addTo(map);
-
-  // Load the photo only when someone first opens the popup
-  if (report.photo_path) {
-    pin.once("popupopen", async function () {
-      await addPhoto(popup, report.photo_path);
-      pin.getPopup().update();
-    });
-  }
-}
+  allReports = data;
+  showPins();
 }
 
+onFilterChange(showPins);
 loadReports();

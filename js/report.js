@@ -81,6 +81,8 @@ document.querySelector("#locate").addEventListener("click", function () {
 });
 
 // ---------- SUBMIT ----------
+const submitButton = form.querySelector('button[type="submit"]');
+
 form.addEventListener("submit", async function (event) {
   event.preventDefault();
 
@@ -89,9 +91,42 @@ form.addEventListener("submit", async function (event) {
     return;
   }
 
+  submitButton.disabled = true; // prevents double submits
   message.textContent = "Saving...";
-  const position = marker.getLatLng();
 
+  try {
+    await saveReport();
+    form.reset();
+    clearPhoto();
+    clearLocation();
+    message.textContent = "Report submitted! It is now pending review.";
+  } catch (error) {
+    message.textContent = error.message;
+  }
+
+  submitButton.disabled = false;
+});
+
+async function saveReport() {
+  const position = marker.getLatLng();
+  const file = photo.files[0];
+  let photoPath = null;
+
+  // 1. Upload the photo, if there is one
+  if (file) {
+    const { data } = await db.auth.getSession();
+    if (!data.session) throw new Error("Please log in again.");
+
+    const smallPhoto = await shrinkPhoto(file);
+    photoPath = `${data.session.user.id}/${crypto.randomUUID()}.jpg`;
+
+    const { error: uploadError } = await db.storage
+      .from(PHOTO_BUCKET)
+      .upload(photoPath, smallPhoto, { contentType: "image/jpeg" });
+    if (uploadError) throw uploadError;
+  }
+
+  // 2. Save the report with the photo's path
   const { error } = await db.from("incident_reports").insert({
     title: document.querySelector("#title").value,
     category: document.querySelector("#category").value,
@@ -99,15 +134,12 @@ form.addEventListener("submit", async function (event) {
     incident_at: new Date(document.querySelector("#incident-time").value).toISOString(),
     latitude: position.lat,
     longitude: position.lng,
+    photo_path: photoPath,
   });
 
   if (error) {
-    message.textContent = error.message;
-    return;
+    // The report failed, so don't leave an unused photo behind
+    if (photoPath) await db.storage.from(PHOTO_BUCKET).remove([photoPath]);
+    throw error;
   }
-
-  form.reset();
-  clearPhoto();
-  clearLocation();
-  message.textContent = "Report submitted! It is now pending review.";
-});
+}

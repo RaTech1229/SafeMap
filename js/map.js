@@ -54,7 +54,7 @@ function makePopup(report) {
 async function loadReports() {
   const { data: reports, error } = await db
     .from("incident_reports")
-    .select("title, category, description, incident_at, latitude, longitude")
+   .select("photo_path, title, category, description, incident_at, latitude, longitude")
     .eq("status", "verified");
 
   if (error) {
@@ -66,16 +66,25 @@ async function loadReports() {
   message.textContent = `Verified reports: ${reports.length}`;
 
   for (const report of reports) {
-    L.circleMarker([report.latitude, report.longitude], {
-      radius: 11,
-      color: "white",
-      weight: 3,
-      fillColor: categories[report.category].color,
-      fillOpacity: 1,
-    })
-      .bindPopup(makePopup(report))
-      .addTo(map);
+  const popup = makePopup(report);
+  const pin = L.circleMarker([report.latitude, report.longitude], {
+    radius: 11,
+    color: "white",
+    weight: 3,
+    fillColor: categories[report.category].color,
+    fillOpacity: 1,
+  })
+    .bindPopup(popup)
+    .addTo(map);
+
+  // Load the photo only when someone first opens the popup
+  if (report.photo_path) {
+    pin.once("popupopen", async function () {
+      await addPhoto(popup, report.photo_path);
+      pin.getPopup().update();
+    });
   }
+}
 }
 
 loadReports();

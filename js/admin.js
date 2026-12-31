@@ -52,6 +52,7 @@ function makeRow(report) {
   addTextCell(row, report.title);
   addTextCell(row, report.category.replaceAll("_", " "));
   addTextCell(row, report.description);
+  if (report.photo_path) addPhoto(row.lastChild, report.photo_path);
   addTextCell(row, new Date(report.incident_at).toLocaleString());
 
   const locationCell = document.createElement("td");
@@ -86,7 +87,7 @@ function makeRow(report) {
 async function loadReports() {
   const { data: reports, error } = await db
     .from("incident_reports")
-    .select("id, title, category, description, incident_at, latitude, longitude, status")
+    .select("photo_path, id, title, category, description, incident_at, latitude, longitude, status")
     .order("created_at", { ascending: false });
 
   if (error) {

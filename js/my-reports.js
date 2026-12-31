@@ -50,6 +50,7 @@ function makeCard(report) {
 
   const description = document.createElement("p");
   description.textContent = report.description;
+  if (report.photo_path) addPhoto(description, report.photo_path);
 
   const status = document.createElement("span");
   status.className = `status ${report.status}`;
@@ -84,7 +85,7 @@ async function loadReports() {
 
   const { data: reports, error } = await db
     .from("incident_reports")
-    .select("id, title, category, description, incident_at, status, report_reviews(action, remarks, reviewed_at)")
+   .select("photo_path, id, title, category, description, incident_at, status, report_reviews(action, remarks, reviewed_at)")
     .eq("user_id", data.session.user.id)
     .order("created_at", { ascending: false })
     .order("reviewed_at", { referencedTable: "report_reviews", ascending: false });

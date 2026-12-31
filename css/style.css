@@ -197,3 +197,16 @@ th, td {
 .card-buttons {
   margin-top: 16px;
 }
+
+.report-photo {
+  display: block;
+  width: 200px;
+  height: 150px;
+  margin-top: 8px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+button:disabled {
+  opacity: 0.6;
+}

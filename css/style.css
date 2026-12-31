@@ -169,3 +169,18 @@ th, td {
   height: 14px;
   border-radius: 50%;
 } 
+
+.button-small {
+  padding: 8px 12px;
+  margin: 2px;
+  font-size: 14px;
+}
+
+.status {
+  white-space: nowrap;
+}
+
+.rejected, .needs_correction {
+  background: #ffd9d4;
+  color: #7a160c;
+}

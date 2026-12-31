@@ -20,6 +20,7 @@
  <main>
   <h1>Admin dashboard</h1>
   <p id="summary"></p>
+  <p id="message" role="status"></p>
 
   <div class="card table-box">
     <table>
@@ -27,13 +28,17 @@
         <tr>
           <th>Report</th>
           <th>Category</th>
+          <th>Description</th>
+          <th>Happened</th>
+          <th>Location</th>
           <th>Status</th>
+          <th>Actions</th>
         </tr>
       </thead>
       <tbody id="report-rows"></tbody>
     </table>
   </div>
-</main> 
+</main>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="/js/supabase.js"></script>

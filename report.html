@@ -4,59 +4,64 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Report | SafeMap</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    
   <header class="navbar">
     <a class="logo" href="index.html">SafeMap</a>
-   <nav class="nav-links">
-  <a href="map.html">Map</a>
-  <a href="my-reports.html">My reports</a>
-  <a id="logout" href="/index.html">Log out</a>
-</nav>
+    <nav class="nav-links">
+      <a href="map.html">Map</a>
+      <a href="my-reports.html">My reports</a>
+      <a id="logout" href="/index.html">Log out</a>
+    </nav>
   </header>
 
   <main>
-  <form class="card form" method="post">
-    <h1>Report an incident</h1>
-    <p>Stay safe first. Never enter floodwater to take a photo.</p>
+    <form class="card form" method="post">
+      <h1>Report an incident</h1>
+      <p>Stay safe first. Never enter floodwater to take a photo.</p>
 
-    <label for="title">Title</label>
-    <input type="text" id="title" name="title" maxlength="100" required>
+      <label for="title">Title</label>
+      <input type="text" id="title" name="title" minlength="3" maxlength="100" required>
 
-    <label for="category">Category</label>
-    <select id="category" name="category" required>
-      <option value="">Choose one</option>
-      <option value="flood">Flood</option>
-      <option value="flash_flood">Flash Flood</option>
-      <option value="road_accident">Road Accident</option>
-      <option value="landslide">Landslide</option>
-      <option value="fallen_tree">Fallen Tree</option>
-      <option value="fire">Fire</option>
-      <option value="infrastructure_damage">Infrastructure Damage</option>
-      <option value="other_emergency">Other Emergency</option>
-    </select>
+      <label for="category">Category</label>
+      <select id="category" name="category" required>
+        <option value="">Choose one</option>
+        <option value="flood">Flood</option>
+        <option value="flash_flood">Flash Flood</option>
+        <option value="road_accident">Road Accident</option>
+        <option value="landslide">Landslide</option>
+        <option value="fallen_tree">Fallen Tree</option>
+        <option value="fire">Fire</option>
+        <option value="infrastructure_damage">Infrastructure Damage</option>
+        <option value="other_emergency">Other Emergency</option>
+      </select>
 
-    <label for="description">Description</label>
-    <textarea id="description" name="description" rows="4" maxlength="500" required></textarea>
+      <label for="description">Description</label>
+      <textarea id="description" name="description" rows="4" minlength="3" maxlength="500" required></textarea>
 
-    <label for="incident-time">When did it happen?</label>
-    <input type="datetime-local" id="incident-time" name="incident-time" required>
+      <label for="incident-time">When did it happen?</label>
+      <input type="datetime-local" id="incident-time" name="incident-time" required>
 
-    <label for="photo">Photo (optional, up to 5 MB)</label>
-    <input type="file" id="photo" name="photo" accept="image/jpeg,image/png,image/webp">
-    <img id="preview" class="preview" alt="Preview of your photo" hidden>
-    <button id="remove-photo" class="button" type="button" hidden>Remove photo</button>
+      <p id="location-text">Click the map to mark the location.</p>
+      <div id="map" class="map"></div>
+      <button id="locate" class="button" type="button">Use my location</button>
 
-    <button class="button" type="submit">Submit report</button>
-    <p id="message" role="status"></p>
-  </form>
-</main>
+      <label for="photo">Photo (optional, up to 5 MB)</label>
+      <input type="file" id="photo" name="photo" accept="image/jpeg,image/png,image/webp">
+      <img id="preview" class="preview" alt="Preview of your photo" hidden>
+      <button id="remove-photo" class="button" type="button" hidden>Remove photo</button>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="/js/supabase.js"></script>
-<script src="/js/guard.js"></script>
-<script src="js/report.js"></script>
+      <button class="button" type="submit">Submit report</button>
+      <p id="message" role="status"></p>
+    </form>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="/js/supabase.js"></script>
+  <script src="/js/guard.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="js/report.js"></script>
 </body>
 </html>

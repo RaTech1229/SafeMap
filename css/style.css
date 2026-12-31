@@ -137,3 +137,8 @@ th, td {
   max-width: 100%;
   border-radius: 8px;
 }
+
+.map {
+  height: 300px;
+  border-radius: 8px;
+}

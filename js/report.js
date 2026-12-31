@@ -3,7 +3,9 @@ const photo = document.querySelector("#photo");
 const preview = document.querySelector("#preview");
 const removeButton = document.querySelector("#remove-photo");
 const message = document.querySelector("#message");
+const locationText = document.querySelector("#location-text");
 
+// ---------- PHOTO ----------
 const allowedTypes = ["image/jpeg", "image/png", "image/webp"];
 
 function clearPhoto() {
@@ -28,10 +30,10 @@ photo.addEventListener("change", function () {
   }
 
   if (file.size > 5 * 1024 * 1024) {
-  clearPhoto();
-  message.textContent = "Your photo is too big. Please choose one under 5 MB.";
-  return;
-}
+    clearPhoto();
+    message.textContent = "Your photo is too big. Please choose one under 5 MB.";
+    return;
+  }
 
   preview.src = URL.createObjectURL(file);
   preview.hidden = false;
@@ -40,15 +42,63 @@ photo.addEventListener("change", function () {
 
 removeButton.addEventListener("click", clearPhoto);
 
+// ---------- MAP ----------
+const map = L.map("map").setView([12.88, 121.77], 5); // Philippines
+let marker = null; // no pin yet
+
+L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+  maxZoom: 19,
+  attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+}).addTo(map);
+
+function setLocation(lat, lng) {
+  if (marker) marker.remove(); // remove the old pin
+  marker = L.marker([lat, lng]).addTo(map);
+  locationText.textContent = `Location: ${lat.toFixed(5)}, ${lng.toFixed(5)}`;
+}
+
+function clearLocation() {
+  if (marker) marker.remove();
+  marker = null;
+  locationText.textContent = "Click the map to mark the location.";
+}
+
+map.on("click", function (event) {
+  setLocation(event.latlng.lat, event.latlng.lng);
+});
+
+document.querySelector("#locate").addEventListener("click", function () {
+  navigator.geolocation.getCurrentPosition(
+    function (position) {
+      const { latitude, longitude } = position.coords;
+      setLocation(latitude, longitude);
+      map.setView([latitude, longitude], 16);
+    },
+    function () {
+      locationText.textContent = "Could not get your location. Click the map instead.";
+    }
+  );
+});
+
+// ---------- SUBMIT ----------
 form.addEventListener("submit", async function (event) {
   event.preventDefault();
+
+  if (!marker) {
+    message.textContent = "Please mark the location on the map.";
+    return;
+  }
+
   message.textContent = "Saving...";
+  const position = marker.getLatLng();
 
   const { error } = await db.from("incident_reports").insert({
     title: document.querySelector("#title").value,
     category: document.querySelector("#category").value,
     description: document.querySelector("#description").value,
     incident_at: new Date(document.querySelector("#incident-time").value).toISOString(),
+    latitude: position.lat,
+    longitude: position.lng,
   });
 
   if (error) {
@@ -58,5 +108,6 @@ form.addEventListener("submit", async function (event) {
 
   form.reset();
   clearPhoto();
+  clearLocation();
   message.textContent = "Report submitted! It is now pending review.";
 });

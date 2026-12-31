@@ -40,7 +40,23 @@ photo.addEventListener("change", function () {
 
 removeButton.addEventListener("click", clearPhoto);
 
-form.addEventListener("submit", function (event) {
+form.addEventListener("submit", async function (event) {
   event.preventDefault();
-  message.textContent = "The form works! Nothing has been sent yet.";
+  message.textContent = "Saving...";
+
+  const { error } = await db.from("incident_reports").insert({
+    title: document.querySelector("#title").value,
+    category: document.querySelector("#category").value,
+    description: document.querySelector("#description").value,
+    incident_at: new Date(document.querySelector("#incident-time").value).toISOString(),
+  });
+
+  if (error) {
+    message.textContent = error.message;
+    return;
+  }
+
+  form.reset();
+  clearPhoto();
+  message.textContent = "Report submitted! It is now pending review.";
 });

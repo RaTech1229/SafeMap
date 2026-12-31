@@ -142,3 +142,30 @@ th, td {
   height: 300px;
   border-radius: 8px;
 }
+
+.map-large {
+  height: 60vh;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-top: 16px;
+  padding: 12px 16px;
+  border-radius: 8px;
+  background: white;
+  color: #0f2342;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+} 

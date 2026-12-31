@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Map | SafeMap</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="navbar">
+    <a class="logo" href="index.html">SafeMap</a>
+    <nav class="nav-links">
+      <a href="map.html">Map</a>
+      <a href="dashboard.html">Dashboard</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Incident map</h1>
+    <p id="message" role="status">Loading reports...</p>
+    <div id="map" class="map map-large"></div>
+    <div id="legend" class="legend"></div>
+    <p>An empty area doesn't mean it's safe. It only means there are no verified reports there.</p>
+    <p class="emergency">SafeMap is not a rescue service. In an emergency, call 911.</p>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="/js/supabase.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="/js/map.js"></script>
+</body>
+</html>

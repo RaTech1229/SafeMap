@@ -13,12 +13,13 @@
    <nav class="nav-links">
   <a href="map.html">Map</a>
   <a href="my-reports.html">My reports</a>
-  <a href="index.html">Log out</a>
+  <a id="logout" href="/index.html">Log out</a>
 </nav>
   </header>
 
   <main>
   <h1>My dashboard</h1>
+  <p id="welcome"></p>
   <p id="summary"></p>
   <div class="actions">
     <a class="button" href="report.html">Report an incident</a>
@@ -28,6 +29,9 @@
   <div class="steps" id="report-list"></div>
 </main>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="/js/supabase.js"></script>
+<script src="/js/guard.js"></script>
 <script src="js/dashboard.js"></script>
 </body>
 </html>

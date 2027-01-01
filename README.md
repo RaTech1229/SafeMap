@@ -13,7 +13,7 @@ HTML, CSS, JavaScript, Leaflet, OpenStreetMap, and Supabase
 
 ## Run it locally
 1. Clone this repository and open the folder in VS Code
-2. Create a free Supabase project and run the SQL files in the `database` folder
+2. Create a free Supabase project and run the files in the `database` folder in SQL Editor, in number order
 3. Put your project URL and publishable key in `js/supabase.js`
 4. Open `index.html` with Live Server
 

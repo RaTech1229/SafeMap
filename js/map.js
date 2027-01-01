@@ -5,7 +5,13 @@ const legend = document.querySelector("#legend");
 const map = createMap("map");
 const pins = L.layerGroup().addTo(map); // holds the pins so we can clear them
 let allReports = [];
+const pinById = {}; // finds a pin from its report ID
 let myDot = null;
+
+function openReport(report, pin) {
+  map.setView([report.latitude, report.longitude], 17, { animate: false });
+  pin.openPopup();
+}
 
 // Build the legend from the categories in shared.js
 for (const [key, category] of Object.entries(categories)) {
@@ -28,13 +34,13 @@ function showReports() {
 
   for (const report of visible) {
     const pin = makePin(report).addTo(pins);
+    pinById[report.id] = pin;
 
     // Clicking a report in the list shows it on the map
     const item = makeReportItem(report, "button");
     item.type = "button";
     item.addEventListener("click", function () {
-      map.setView([report.latitude, report.longitude], 17, { animate: false });
-      pin.openPopup();
+      openReport(report, pin);
       document.querySelector("#map").scrollIntoView({ block: "nearest" });
     });
     list.append(item);
@@ -64,6 +70,11 @@ async function start() {
   try {
     allReports = await getVerifiedReports();
     showReports();
+
+    // A link like /map.html?report=5 opens that report
+    const wantedId = new URLSearchParams(window.location.search).get("report");
+    const wanted = allReports.find((report) => String(report.id) === wantedId);
+    if (wanted) openReport(wanted, pinById[wanted.id]);
   } catch (error) {
     console.error(error);
     message.textContent = "Could not load the reports. Refresh the page to try again.";

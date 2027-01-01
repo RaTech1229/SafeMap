@@ -7,7 +7,7 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@90..100,400..700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap">
   <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
@@ -16,25 +16,36 @@
   <header class="navbar">
     <a class="logo" href="/index.html">
       <svg width="28" height="32" viewBox="0 0 28 32" aria-hidden="true">
-        <path d="M14 31C6 22 2 17 2 12a12 12 0 0 1 24 0c0 5-4 10-12 19z" fill="white"/>
-        <path d="M6 11c2.7-2.5 5.3-2.5 8 0s5.3 2.5 8 0M6 16c2.7-2.5 5.3-2.5 8 0s5.3 2.5 8 0" fill="none" stroke="#10294a" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M14 31C6 22 2 17 2 12a12 12 0 0 1 24 0c0 5-4 10-12 19z" fill="#ffc531"/>
+        <path d="M6 11c2.7-2.5 5.3-2.5 8 0s5.3 2.5 8 0M6 16c2.7-2.5 5.3-2.5 8 0s5.3 2.5 8 0" fill="none" stroke="#0b2740" stroke-width="2.5" stroke-linecap="round"/>
       </svg>
       SafeMap
     </a>
     <nav class="nav-links" id="nav" aria-label="Main menu"></nav>
   </header>
 
-  <main class="page stack">
-  <h1>Page not found</h1>
-  <p>The link may be old or mistyped.</p>
-  <p><a class="button" href="/index.html">Go to the home page</a></p>
-</main>
+  <main>
+    <div class="band">
+      <div class="band-inner">
+        <div>
+          <h1>Page not found</h1>
+          <p>The link may be old or mistyped.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="page">
+      <div class="button-row">
+        <a class="button" href="/index.html">Go to the home page</a>
+        <a class="button button-light" href="/map.html">Open the map</a>
+      </div>
+    </div>
+  </main>
 
   <!-- Order matters: each script uses the ones above it -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="/js/supabase.js"></script>
   <script src="/js/shared.js"></script>
   <script src="/js/nav.js"></script>
-  <script src="/js/auth.js"></script>
 </body>
 </html>

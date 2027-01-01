@@ -4,6 +4,12 @@ const nameInput = document.querySelector("#fullname"); // only on the Register p
 const submitButton = form.querySelector("button");
 
 function goToDashboard(role) {
+  if (sessionStorage.getItem("wantsToReport")) {
+    sessionStorage.removeItem("wantsToReport");
+    window.location.replace("/report.html");
+    return;
+  }
+
   window.location.replace(role === "admin" ? "/admin/dashboard.html" : "/dashboard.html");
 }
 

@@ -1,9 +1,22 @@
 // Builds the menu on every page. The links depend on who is logged in.
 
+// "icon" is only shown on phones, where the menu is a tab bar
+const pages = {
+  home: { label: "Home", path: "/index.html", icon: "M3 11 12 3l9 8v10h-6v-6H9v6H3z" },
+  map: { label: "Map", path: "/map.html", icon: "M12 22c-5-6-7-9-7-12a7 7 0 0 1 14 0c0 3-2 6-7 12zM12 12a2 2 0 1 0 0-4 2 2 0 0 0 0 4z" },
+  login: { label: "Log in", path: "/login.html", icon: "M14 4h6v16h-6M3 12h12M11 8l4 4-4 4" },
+  register: { label: "Register", path: "/register.html", icon: "M10 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21c0-5 3-7 8-7 2 0 4 .4 5 1M19 15v6M16 18h6" },
+  dashboard: { label: "Dashboard", path: "/dashboard.html", icon: "M3 3h8v8H3zM13 3h8v5h-8zM13 11h8v10h-8zM3 14h8v7H3z" },
+  review: { label: "Review", path: "/admin/dashboard.html", icon: "M9 12l2 2 4-5M5 3h14v18H5z" },
+  report: { label: "Report", path: "/report.html", icon: "M12 5v14M5 12h14" },
+  myReports: { label: "My reports", path: "/my-reports.html", icon: "M8 6h13M8 12h13M8 18h13M3 6h1M3 12h1M3 18h1" },
+  profile: { label: "Profile", path: "/profile.html", icon: "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-5 3-7 8-7s8 2 8 7" },
+};
+
 const menus = {
-  visitor: [["Map", "/map.html"], ["Log in", "/login.html"], ["Register", "/register.html"]],
-  resident: [["Dashboard", "/dashboard.html"], ["Report", "/report.html"], ["My reports", "/my-reports.html"], ["Map", "/map.html"]],
-  admin: [["Review", "/admin/dashboard.html"], ["Report", "/report.html"], ["My reports", "/my-reports.html"], ["Map", "/map.html"]],
+  visitor: [pages.home, pages.map, pages.login, pages.register],
+  resident: [pages.dashboard, pages.report, pages.myReports, pages.map, pages.profile],
+  admin: [pages.review, pages.report, pages.myReports, pages.map, pages.profile],
 };
 
 // Gives back the logged-in user, or null for a visitor
@@ -26,31 +39,34 @@ async function loadUser() {
   };
 }
 
-// "/map.html" and "/map" are the same page, so compare them without ".html"
+// "/map.html" and "/map" are the same page, and "/" is the home page
 function cleanPath(path) {
-  return path.replace(".html", "");
+  return path === "/" ? "/index" : path.replace(".html", "");
 }
 
 function buildMenu(user) {
   const nav = document.querySelector("#nav");
-  nav.replaceChildren();
 
-  for (const [label, path] of menus[user ? user.role : "visitor"]) {
-    const link = make("a", "", label);
-    link.href = path;
-    if (cleanPath(path) === cleanPath(window.location.pathname)) {
+  for (const page of menus[user ? user.role : "visitor"]) {
+    const link = make("a", "", page.label);
+    link.href = page.path;
+    // The icon drawings come from the list above, never from users, so this is safe
+    link.insertAdjacentHTML("afterbegin", `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${page.icon}"/></svg>`);
+
+    if (cleanPath(page.path) === cleanPath(window.location.pathname)) {
       link.setAttribute("aria-current", "page");
     }
     nav.append(link);
   }
 
   if (user) {
-    const logout = make("button", "", "Log out");
+    const logout = make("button", "logout", "Log out");
+    logout.type = "button";
     logout.addEventListener("click", async function () {
       await db.auth.signOut();
       window.location.replace("/login.html");
     });
-    nav.append(logout);
+    document.querySelector(".navbar").append(logout);
   }
 }
 
@@ -59,12 +75,11 @@ const userReady = loadUser();
 userReady.then(buildMenu);
 
 // Adds the same footer to every page
-function buildFooter(user) {
+function buildFooter() {
   const footer = make("footer", "footer");
-  const links = [["About and contact", "/about.html"]];
-  if (user) links.push(["My profile", "/profile.html"]);
+  footer.append(make("p", "", "SafeMap is a student project for La Castellana, Negros Occidental."));
 
-  for (const [label, path] of links) {
+  for (const [label, path] of [["Home", "/index.html"], ["Map", "/map.html"], ["About and contact", "/about.html"]]) {
     const link = make("a", "", label);
     link.href = path;
     footer.append(link);
@@ -73,4 +88,4 @@ function buildFooter(user) {
   document.body.append(footer);
 }
 
-userReady.then(buildFooter);
+buildFooter();

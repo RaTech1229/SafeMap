@@ -7,7 +7,7 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@90..100,400..700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap">
   <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
@@ -16,22 +16,27 @@
   <header class="navbar">
     <a class="logo" href="/index.html">
       <svg width="28" height="32" viewBox="0 0 28 32" aria-hidden="true">
-        <path d="M14 31C6 22 2 17 2 12a12 12 0 0 1 24 0c0 5-4 10-12 19z" fill="white"/>
-        <path d="M6 11c2.7-2.5 5.3-2.5 8 0s5.3 2.5 8 0M6 16c2.7-2.5 5.3-2.5 8 0s5.3 2.5 8 0" fill="none" stroke="#10294a" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M14 31C6 22 2 17 2 12a12 12 0 0 1 24 0c0 5-4 10-12 19z" fill="#ffc531"/>
+        <path d="M6 11c2.7-2.5 5.3-2.5 8 0s5.3 2.5 8 0M6 16c2.7-2.5 5.3-2.5 8 0s5.3 2.5 8 0" fill="none" stroke="#0b2740" stroke-width="2.5" stroke-linecap="round"/>
       </svg>
       SafeMap
     </a>
     <nav class="nav-links" id="nav" aria-label="Main menu"></nav>
   </header>
 
-  <main class="page">
-    <div class="page-top">
-      <div>
-        <h1 id="welcome">My dashboard</h1>
-        <p id="summary" class="muted"></p>
+  <main>
+    <div class="band">
+      <div class="band-inner">
+        <div>
+          <h1 id="welcome">My dashboard</h1>
+          <p id="summary"></p>
+        </div>
+        <a class="button button-amber" href="/report.html">Report an incident</a>
       </div>
-      <a class="button" href="/report.html">Report an incident</a>
     </div>
+
+    <div class="page">
+    <a id="notice" class="notice" href="/my-reports.html" hidden></a>
 
     <div class="section-top">
       <h2>My recent reports</h2>
@@ -39,6 +44,7 @@
     </div>
     <div class="panel" id="report-list">
       <p class="empty muted">Loading your reports...</p>
+    </div>
     </div>
   </main>
 

@@ -20,7 +20,14 @@ async function loadReports() {
   }
 
   const count = (status) => reports.filter((report) => report.status === status).length;
-  summary.textContent = `${count("pending")} waiting for review, ${count("needs_correction")} to correct, ${count("verified")} on the map.`;
+  summary.textContent = `${count("pending")} waiting for review, ${count("verified")} on the map.`;
+
+  const toCorrect = count("needs_correction");
+  if (toCorrect > 0) {
+    const notice = document.querySelector("#notice");
+    notice.textContent = toCorrect === 1 ? "1 report needs a correction. See what to fix." : `${toCorrect} reports need a correction. See what to fix.`;
+    notice.hidden = false;
+  }
 
   list.replaceChildren();
   if (reports.length === 0) {

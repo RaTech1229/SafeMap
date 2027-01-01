@@ -7,7 +7,7 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@90..100,400..700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
   <link rel="stylesheet" href="/css/style.css">
 </head>
@@ -17,50 +17,75 @@
   <header class="navbar">
     <a class="logo" href="/index.html">
       <svg width="28" height="32" viewBox="0 0 28 32" aria-hidden="true">
-        <path d="M14 31C6 22 2 17 2 12a12 12 0 0 1 24 0c0 5-4 10-12 19z" fill="white"/>
-        <path d="M6 11c2.7-2.5 5.3-2.5 8 0s5.3 2.5 8 0M6 16c2.7-2.5 5.3-2.5 8 0s5.3 2.5 8 0" fill="none" stroke="#10294a" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M14 31C6 22 2 17 2 12a12 12 0 0 1 24 0c0 5-4 10-12 19z" fill="#ffc531"/>
+        <path d="M6 11c2.7-2.5 5.3-2.5 8 0s5.3 2.5 8 0M6 16c2.7-2.5 5.3-2.5 8 0s5.3 2.5 8 0" fill="none" stroke="#0b2740" stroke-width="2.5" stroke-linecap="round"/>
       </svg>
       SafeMap
     </a>
     <nav class="nav-links" id="nav" aria-label="Main menu"></nav>
   </header>
 
-  <main class="page">
+  <main>
     <section class="hero">
-      <div class="hero-text">
-        <h1>Floods and incidents in La Castellana, on one map</h1>
-        <p>Residents report what they see. An administrator checks each report before it appears here.</p>
+      <div class="hero-text waves">
+        <h1>See what's happening in La&nbsp;Castellana</h1>
+        <p>A live map of floods, accidents, and other incidents, reported by residents and checked by an administrator.</p>
         <div class="button-row">
-          <a class="button" href="/report.html">Report an incident</a>
-          <a class="button button-light" href="/map.html">Open the full map</a>
+          <a class="button button-amber" href="/report.html">Report an incident</a>
+          <a class="button button-outline" href="/map.html">Open the full map</a>
         </div>
       </div>
-      <div id="map" class="map"></div>
+      <div class="hero-map">
+        <div id="map" class="map"></div>
+      </div>
     </section>
 
-    <div class="home-columns">
-      <section>
+    <section class="home-section home-columns">
+      <div>
         <div class="section-top">
           <h2>Latest verified reports</h2>
-          <a href="/map.html">See all</a>
+          <a href="/map.html">See all on the map</a>
         </div>
         <div id="latest" class="panel">
           <p class="empty muted">Loading reports...</p>
         </div>
-      </section>
+      </div>
 
-      <section>
-        <div class="section-top">
-          <h2>How it works</h2>
-        </div>
-        <ol class="how">
-          <li><strong>Report.</strong> Pin the location, describe what happened, and add a photo if it's safe.</li>
-          <li><strong>Review.</strong> An administrator verifies the report, rejects it, or asks for more details.</li>
-          <li><strong>Stay informed.</strong> Verified reports appear on the map for everyone.</li>
-        </ol>
-        <p class="muted">An empty area doesn't mean it's safe. It only means there are no verified reports there.</p>
-      </section>
-    </div>
+      <aside class="caution">
+        <h2>Before you go out</h2>
+        <ul>
+          <li>An empty area doesn't mean it's safe. It only means there are no verified reports there.</li>
+          <li>Conditions change fast, so check when each report was made.</li>
+          <li>Don't walk or drive through floodwater.</li>
+          <li>Follow announcements from your local government.</li>
+        </ul>
+      </aside>
+    </section>
+
+    <section class="home-white">
+      <div class="home-section">
+        <h2>What you can report</h2>
+        <div id="category-list" class="category-list"></div>
+      </div>
+    </section>
+
+    <section class="home-section">
+      <h2>How it works</h2>
+      <ol class="steps">
+        <li>
+          <h3>Report it</h3>
+          <p>Pin the location, describe what happened, and add a photo if it's safe.</p>
+        </li>
+        <li>
+          <h3>We review it</h3>
+          <p>An administrator verifies the report, rejects it, or asks you for more details.</p>
+        </li>
+        <li>
+          <h3>Everyone can see it</h3>
+          <p>Verified reports appear on the map, even for people without an account.</p>
+        </li>
+      </ol>
+    </section>
   </main>
 
   <!-- Order matters: each script uses the ones above it -->

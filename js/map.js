@@ -46,8 +46,14 @@ function makePopup(report) {
 
   const time = document.createElement("p");
   time.textContent = `Happened: ${new Date(report.incident_at).toLocaleString()}`;
-
+  
   box.append(title, category, description, time);
+  const hoursOld = (Date.now() - new Date(report.incident_at)) / (1000 * 60 * 60);
+if (hoursOld > 24) {
+  const warning = document.createElement("strong");
+  warning.textContent = "This report is over 24 hours old. Conditions may have changed.";
+  box.append(warning);
+}
   return box;
 }
 

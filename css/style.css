@@ -217,3 +217,12 @@ button:disabled {
   gap: 12px;
   margin-bottom: 16px;
 }
+
+.navbar {
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.nav-links {
+  flex-wrap: wrap;
+}

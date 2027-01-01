@@ -30,5 +30,11 @@ form.addEventListener("submit", async function (event) {
     return;
   }
 
-  window.location.href = "dashboard.html";
+  const { data: profile } = await db
+  .from("profiles")
+  .select("role")
+  .eq("id", result.data.user.id)
+  .single();
+
+window.location.href = profile?.role === "admin" ? "/admin/dashboard.html" : "/dashboard.html";
 });

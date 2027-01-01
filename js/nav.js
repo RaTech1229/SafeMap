@@ -57,3 +57,20 @@ function buildMenu(user) {
 // Other scripts can write "await userReady" to get the user without asking Supabase again
 const userReady = loadUser();
 userReady.then(buildMenu);
+
+// Adds the same footer to every page
+function buildFooter(user) {
+  const footer = make("footer", "footer");
+  const links = [["About and contact", "/about.html"]];
+  if (user) links.push(["My profile", "/profile.html"]);
+
+  for (const [label, path] of links) {
+    const link = make("a", "", label);
+    link.href = path;
+    footer.append(link);
+  }
+
+  document.body.append(footer);
+}
+
+userReady.then(buildFooter);

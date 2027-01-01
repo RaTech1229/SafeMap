@@ -4,47 +4,64 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Map | SafeMap</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@90..100,400..700&display=swap">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
+  <div class="alert-bar">SafeMap is not a rescue service. In an emergency, <a href="tel:911">call 911</a>.</div>
+
   <header class="navbar">
-    <a class="logo" href="index.html">SafeMap</a>
-    <nav class="nav-links">
-      <a href="map.html">Map</a>
-      <a href="dashboard.html">Dashboard</a>
-    </nav>
+    <a class="logo" href="/index.html">
+      <svg width="28" height="32" viewBox="0 0 28 32" aria-hidden="true">
+        <path d="M14 31C6 22 2 17 2 12a12 12 0 0 1 24 0c0 5-4 10-12 19z" fill="white"/>
+        <path d="M6 11c2.7-2.5 5.3-2.5 8 0s5.3 2.5 8 0M6 16c2.7-2.5 5.3-2.5 8 0s5.3 2.5 8 0" fill="none" stroke="#10294a" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+      SafeMap
+    </a>
+    <nav class="nav-links" id="nav" aria-label="Main menu"></nav>
   </header>
 
-  <main>
-    <h1>Incident map</h1>
-    <p id="message" role="status">Loading reports...</p>
-    <div class="filters">
-  <input type="search" id="search" placeholder="Search reports" aria-label="Search reports">
-  <select id="category-filter" aria-label="Filter by category">
-    <option value="">All categories</option>
-    <option value="flood">Flood</option>
-    <option value="flash_flood">Flash Flood</option>
-    <option value="road_accident">Road Accident</option>
-    <option value="landslide">Landslide</option>
-    <option value="fallen_tree">Fallen Tree</option>
-    <option value="fire">Fire</option>
-    <option value="infrastructure_damage">Infrastructure Damage</option>
-    <option value="other_emergency">Other Emergency</option>
-  </select>
-</div>
+  <main class="map-layout">
+    <section class="map-controls">
+      <h1>Incident map</h1>
+      <input type="search" id="search" placeholder="Search by street or incident" aria-label="Search reports">
+      <select id="category-filter" aria-label="Filter by category" data-categories>
+        <option value="">All categories</option>
+      </select>
+      <p id="message" class="muted" role="status">Loading reports...</p>
+    </section>
 
-    <div id="map" class="map map-large"></div>
-    <div id="legend" class="legend"></div>
-    <p>An empty area doesn't mean it's safe. It only means there are no verified reports there.</p>
-    <p class="emergency">SafeMap is not a rescue service. In an emergency, call 911.</p>
+    <section class="map-list" aria-label="Verified reports">
+      <div id="report-list"></div>
+      <details class="legend" open>
+        <summary>What the pins mean</summary>
+        <div id="legend" class="legend-items"></div>
+      </details>
+      <p class="map-note muted">An empty area doesn't mean it's safe. It only means there are no verified reports there.</p>
+    </section>
+
+    <section class="map-area" aria-label="Map">
+      <div id="map" class="map"></div>
+      <div class="map-buttons">
+        <button id="near-me" class="button button-light button-small" type="button">Near me</button>
+        <button id="town" class="button button-light button-small" type="button">Back to La Castellana</button>
+      </div>
+    </section>
   </main>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="/js/supabase.js"></script>
-<script src="/js/photos.js"></script>
-<script src="/js/filters.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="/js/map.js"></script>
+  <!-- Order matters: each script uses the ones above it -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="/js/supabase.js"></script>
+  <script src="/js/shared.js"></script>
+  <script src="/js/nav.js"></script>
+  <script src="/js/photos.js"></script>
+  <script src="/js/filters.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="/js/map-tools.js"></script>
+  <script src="/js/map.js"></script>
 </body>
 </html>

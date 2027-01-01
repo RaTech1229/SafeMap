@@ -4,36 +4,50 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Dashboard | SafeMap</title>
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@90..100,400..700&display=swap">
+  <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
-    
+  <div class="alert-bar">SafeMap is not a rescue service. In an emergency, <a href="tel:911">call 911</a>.</div>
+
   <header class="navbar">
-    <a class="logo" href="index.html">SafeMap</a>
-   <nav class="nav-links">
-  <a href="/dashboard.html">Dashboard</a>
-  <a href="/report.html">Report</a>
-  <a href="/my-reports.html">My reports</a>
-  <a href="/map.html">Map</a>
-  <a id="logout" href="/index.html">Log out</a>
-</nav>
+    <a class="logo" href="/index.html">
+      <svg width="28" height="32" viewBox="0 0 28 32" aria-hidden="true">
+        <path d="M14 31C6 22 2 17 2 12a12 12 0 0 1 24 0c0 5-4 10-12 19z" fill="white"/>
+        <path d="M6 11c2.7-2.5 5.3-2.5 8 0s5.3 2.5 8 0M6 16c2.7-2.5 5.3-2.5 8 0s5.3 2.5 8 0" fill="none" stroke="#10294a" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+      SafeMap
+    </a>
+    <nav class="nav-links" id="nav" aria-label="Main menu"></nav>
   </header>
 
-  <main>
-  <h1>My dashboard</h1>
-  <p id="welcome"></p>
-  <p id="summary"></p>
-  <div class="actions">
-    <a class="button" href="report.html">Report an incident</a>
-  </div>
+  <main class="page">
+    <div class="page-top">
+      <div>
+        <h1 id="welcome">My dashboard</h1>
+        <p id="summary" class="muted"></p>
+      </div>
+      <a class="button" href="/report.html">Report an incident</a>
+    </div>
 
-  <h2>My recent reports</h2>
-  <div class="steps" id="report-list"></div>
-</main>
+    <div class="section-top">
+      <h2>My recent reports</h2>
+      <a href="/my-reports.html">See all</a>
+    </div>
+    <div class="panel" id="report-list">
+      <p class="empty muted">Loading your reports...</p>
+    </div>
+  </main>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="/js/supabase.js"></script>
-<script src="/js/guard.js"></script>
-<script src="js/dashboard.js"></script>
+  <!-- Order matters: each script uses the ones above it -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="/js/supabase.js"></script>
+  <script src="/js/shared.js"></script>
+  <script src="/js/nav.js"></script>
+  <script src="/js/guard.js"></script>
+  <script src="/js/dashboard.js"></script>
 </body>
 </html>

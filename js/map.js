@@ -1,107 +1,74 @@
-const categories = {
-  flood: { label: "Flood", color: "#1d6fd1" },
-  flash_flood: { label: "Flash Flood", color: "#0b2f6b" },
-  road_accident: { label: "Road Accident", color: "#e07a00" },
-  landslide: { label: "Landslide", color: "#7a4a1e" },
-  fallen_tree: { label: "Fallen Tree", color: "#2e8b3d" },
-  fire: { label: "Fire", color: "#d11f1f" },
-  infrastructure_damage: { label: "Infrastructure Damage", color: "#7b3fb5" },
-  other_emergency: { label: "Other Emergency", color: "#4b5563" },
-};
-
 const message = document.querySelector("#message");
+const list = document.querySelector("#report-list");
 const legend = document.querySelector("#legend");
 
-const map = L.map("map").setView([12.88, 121.77], 5); // Philippines
+const map = createMap("map");
+const pins = L.layerGroup().addTo(map); // holds the pins so we can clear them
+let allReports = [];
+let myDot = null;
 
-L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-  maxZoom: 19,
-  attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
-}).addTo(map);
-
-// Build the legend from the categories above
-for (const category of Object.values(categories)) {
-  const item = document.createElement("span");
-  item.className = "legend-item";
-
-  const dot = document.createElement("span");
-  dot.className = "dot";
-  dot.style.background = category.color;
-
-  item.append(dot, category.label);
+// Build the legend from the categories in shared.js
+for (const [key, category] of Object.entries(categories)) {
+  const item = make("span", "category", category.label);
+  item.prepend(makeBadge(key));
   legend.append(item);
 }
 
-function makePopup(report) {
-  const box = document.createElement("div");
-
-  const title = document.createElement("strong");
-  title.textContent = report.title;
-
-  const category = document.createElement("p");
-  category.textContent = `${categories[report.category].label} (verified)`;
-
-  const description = document.createElement("p");
-  description.textContent = report.description;
-
-  const time = document.createElement("p");
-  time.textContent = `Happened: ${new Date(report.incident_at).toLocaleString()}`;
-  
-  box.append(title, category, description, time);
-  const hoursOld = (Date.now() - new Date(report.incident_at)) / (1000 * 60 * 60);
-if (hoursOld > 24) {
-  const warning = document.createElement("strong");
-  warning.textContent = "This report is over 24 hours old. Conditions may have changed.";
-  box.append(warning);
-}
-  return box;
-}
-
-const pins = L.layerGroup().addTo(map); // holds the pins so we can clear them
-let allReports = [];
-
-function showPins() {
+function showReports() {
   const visible = allReports.filter(matchesFilters);
   message.textContent = `Showing ${visible.length} of ${allReports.length} verified reports`;
 
   pins.clearLayers();
+  list.replaceChildren();
+
+  if (visible.length === 0) {
+    const text = allReports.length === 0 ? "No verified reports right now." : "No reports match. Try another search or category.";
+    list.append(make("p", "empty muted", text));
+  }
+
   for (const report of visible) {
-    const popup = makePopup(report);
-    const pin = L.circleMarker([report.latitude, report.longitude], {
-      radius: 11,
-      color: "white",
-      weight: 3,
-      fillColor: categories[report.category].color,
-      fillOpacity: 1,
-    })
-      .bindPopup(popup)
-      .addTo(pins);
+    const pin = makePin(report).addTo(pins);
 
-    // Load the photo only when someone first opens the popup
-    if (report.photo_path) {
-      pin.once("popupopen", async function () {
-        await addPhoto(popup, report.photo_path);
-        pin.getPopup().update();
-      });
+    // Clicking a report in the list shows it on the map
+    const item = makeReportItem(report, "button");
+    item.type = "button";
+    item.addEventListener("click", function () {
+      map.setView([report.latitude, report.longitude], 17, { animate: false });
+      pin.openPopup();
+      document.querySelector("#map").scrollIntoView({ block: "nearest" });
+    });
+    list.append(item);
+  }
+}
+
+document.querySelector("#town").addEventListener("click", function () {
+  map.setView(TOWN_CENTER, TOWN_ZOOM);
+});
+
+document.querySelector("#near-me").addEventListener("click", function () {
+  findMe(
+    function (lat, lng) {
+      if (myDot) myDot.remove();
+      myDot = L.circleMarker([lat, lng], { radius: 9, color: "white", weight: 3, fillColor: "#1a73e8", fillOpacity: 1 })
+        .bindPopup("You are about here")
+        .addTo(map);
+      map.setView([lat, lng], 16);
+    },
+    function () {
+      message.textContent = "Could not get your location. Allow location access in your browser, then try again.";
     }
-  }
-}
+  );
+});
 
-async function loadReports() {
-  const { data, error } = await db
-    .from("incident_reports")
-    .select("photo_path, title, category, description, incident_at, latitude, longitude")
-    .eq("status", "verified");
-
-  if (error) {
-    message.textContent = "Could not load the reports.";
+async function start() {
+  try {
+    allReports = await getVerifiedReports();
+    showReports();
+  } catch (error) {
     console.error(error);
-    return;
+    message.textContent = "Could not load the reports. Refresh the page to try again.";
   }
-
-  allReports = data;
-  showPins();
 }
 
-onFilterChange(showPins);
-loadReports();
+onFilterChange(showReports);
+start();

@@ -32,9 +32,8 @@ async function addPhoto(parent, path) {
     return;
   }
 
-  const image = document.createElement("img");
+  const image = make("img", "report-photo");
   image.src = data.signedUrl;
   image.alt = "Photo of the incident";
-  image.className = "report-photo";
   parent.append(image);
 }

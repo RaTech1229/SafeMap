@@ -2,8 +2,21 @@ const form = document.querySelector("form");
 const photo = document.querySelector("#photo");
 const preview = document.querySelector("#preview");
 const removeButton = document.querySelector("#remove-photo");
+const photoMessage = document.querySelector("#photo-message");
 const message = document.querySelector("#message");
 const locationText = document.querySelector("#location-text");
+const timeInput = document.querySelector("#incident-time");
+const submitButton = form.querySelector('button[type="submit"]');
+
+// ---------- TIME ----------
+// Most people report right away, so start with the current time
+function setTimeToNow() {
+  const now = new Date();
+  now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
+  timeInput.value = now.toISOString().slice(0, 16);
+}
+
+setTimeToNow();
 
 // ---------- PHOTO ----------
 const allowedTypes = ["image/jpeg", "image/png", "image/webp"];
@@ -16,7 +29,7 @@ function clearPhoto() {
 
 photo.addEventListener("change", function () {
   const file = photo.files[0];
-  message.textContent = "";
+  showMessage(photoMessage, "");
 
   if (!file) {
     clearPhoto();
@@ -25,13 +38,13 @@ photo.addEventListener("change", function () {
 
   if (!allowedTypes.includes(file.type)) {
     clearPhoto();
-    message.textContent = "Please choose a JPG, PNG, or WEBP photo.";
+    showMessage(photoMessage, "Please choose a JPG, PNG, or WEBP photo.", "error");
     return;
   }
 
   if (file.size > 5 * 1024 * 1024) {
     clearPhoto();
-    message.textContent = "Your photo is too big. Please choose one under 5 MB.";
+    showMessage(photoMessage, "Your photo is too big. Please choose one under 5 MB.", "error");
     return;
   }
 
@@ -43,24 +56,32 @@ photo.addEventListener("change", function () {
 removeButton.addEventListener("click", clearPhoto);
 
 // ---------- MAP ----------
-const map = L.map("map").setView([12.88, 121.77], 5); // Philippines
+const map = createMap("map");
+map.scrollWheelZoom.disable(); // so scrolling the page doesn't zoom the map
 let marker = null; // no pin yet
-
-L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-  maxZoom: 19,
-  attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
-}).addTo(map);
 
 function setLocation(lat, lng) {
   if (marker) marker.remove(); // remove the old pin
-  marker = L.marker([lat, lng]).addTo(map);
-  locationText.textContent = `Location: ${lat.toFixed(5)}, ${lng.toFixed(5)}`;
+  marker = L.marker([lat, lng], { draggable: true }).addTo(map);
+  marker.on("dragend", describeLocation);
+  showMessage(message, ""); // clear any old "mark the location" error
+  describeLocation();
+}
+
+function describeLocation() {
+  const { lat, lng } = marker.getLatLng();
+  const kilometers = map.distance([lat, lng], TOWN_CENTER) / 1000;
+
+  locationText.textContent = `Pinned at ${lat.toFixed(5)}, ${lng.toFixed(5)}. Drag the pin to adjust it.`;
+  if (kilometers > 25) {
+    locationText.textContent += ` This is ${Math.round(kilometers)} km from La Castellana, so please check it.`;
+  }
 }
 
 function clearLocation() {
   if (marker) marker.remove();
   marker = null;
-  locationText.textContent = "Click the map to mark the location.";
+  locationText.textContent = "Tap the map where it happened.";
 }
 
 map.on("click", function (event) {
@@ -68,40 +89,42 @@ map.on("click", function (event) {
 });
 
 document.querySelector("#locate").addEventListener("click", function () {
-  navigator.geolocation.getCurrentPosition(
-    function (position) {
-      const { latitude, longitude } = position.coords;
-      setLocation(latitude, longitude);
-      map.setView([latitude, longitude], 16);
+  locationText.textContent = "Finding your location...";
+  findMe(
+    function (lat, lng) {
+      setLocation(lat, lng);
+      map.setView([lat, lng], 17);
     },
     function () {
-      locationText.textContent = "Could not get your location. Click the map instead.";
+      locationText.textContent = "Could not get your location. Tap the map instead.";
     }
   );
 });
 
 // ---------- SUBMIT ----------
-const submitButton = form.querySelector('button[type="submit"]');
-
 form.addEventListener("submit", async function (event) {
   event.preventDefault();
 
   if (!marker) {
-    message.textContent = "Please mark the location on the map.";
+    showMessage(message, "Mark the location on the map first.", "error");
     return;
   }
 
   submitButton.disabled = true; // prevents double submits
-  message.textContent = "Saving...";
+  showMessage(message, "Sending your report...");
 
   try {
     await saveReport();
     form.reset();
+    setTimeToNow();
     clearPhoto();
     clearLocation();
-    message.textContent = "Report submitted! It is now pending review.";
+    showMessage(message, "Report sent. An administrator will review it before it appears on the map. ", "success");
+    const link = make("a", "", "See my reports");
+    link.href = "/my-reports.html";
+    message.append(link);
   } catch (error) {
-    message.textContent = error.message;
+    showMessage(message, error.message, "error");
   }
 
   submitButton.disabled = false;
@@ -114,11 +137,11 @@ async function saveReport() {
 
   // 1. Upload the photo, if there is one
   if (file) {
-    const { data } = await db.auth.getSession();
-    if (!data.session) throw new Error("Please log in again.");
+    const user = await userReady;
+    if (!user) throw new Error("Please log in again.");
 
     const smallPhoto = await shrinkPhoto(file);
-    photoPath = `${data.session.user.id}/${crypto.randomUUID()}.jpg`;
+    photoPath = `${user.id}/${crypto.randomUUID()}.jpg`;
 
     const { error: uploadError } = await db.storage
       .from(PHOTO_BUCKET)
@@ -128,10 +151,10 @@ async function saveReport() {
 
   // 2. Save the report with the photo's path
   const { error } = await db.from("incident_reports").insert({
-    title: document.querySelector("#title").value,
+    title: document.querySelector("#title").value.trim(),
     category: document.querySelector("#category").value,
-    description: document.querySelector("#description").value,
-    incident_at: new Date(document.querySelector("#incident-time").value).toISOString(),
+    description: document.querySelector("#description").value.trim(),
+    incident_at: new Date(timeInput.value).toISOString(),
     latitude: position.lat,
     longitude: position.lng,
     photo_path: photoPath,

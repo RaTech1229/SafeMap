@@ -1,10 +1,21 @@
 const form = document.querySelector("form");
 const message = document.querySelector("#message");
 const nameInput = document.querySelector("#fullname"); // only on the Register page
+const submitButton = form.querySelector("button");
+
+function goToDashboard(role) {
+  window.location.replace(role === "admin" ? "/admin/dashboard.html" : "/dashboard.html");
+}
+
+// Someone who is already logged in doesn't need this page
+userReady.then(function (user) {
+  if (user) goToDashboard(user.role);
+});
 
 form.addEventListener("submit", async function (event) {
   event.preventDefault();
-  message.textContent = "Please wait...";
+  showMessage(message, "Please wait...");
+  submitButton.disabled = true;
 
   const email = document.querySelector("#email").value;
   const password = document.querySelector("#password").value;
@@ -14,27 +25,24 @@ form.addEventListener("submit", async function (event) {
     result = await db.auth.signUp({
       email: email,
       password: password,
-      options: { data: { full_name: nameInput.value } },
+      options: { data: { full_name: nameInput.value.trim() } },
     });
   } else {
     result = await db.auth.signInWithPassword({ email: email, password: password });
   }
 
+  submitButton.disabled = false;
+
   if (result.error) {
-    message.textContent = result.error.message;
+    showMessage(message, result.error.message, "error");
     return;
   }
 
   if (!result.data.session) {
-    message.textContent = "Please confirm your email first.";
+    showMessage(message, "Check your email and open the link to confirm your account.", "success");
     return;
   }
 
-  const { data: profile } = await db
-  .from("profiles")
-  .select("role")
-  .eq("id", result.data.user.id)
-  .single();
-
-window.location.href = profile?.role === "admin" ? "/admin/dashboard.html" : "/dashboard.html";
+  const user = await loadUser();
+  goToDashboard(user.role);
 });

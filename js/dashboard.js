@@ -2,40 +2,35 @@ const list = document.querySelector("#report-list");
 const summary = document.querySelector("#summary");
 
 async function loadReports() {
-  const { data } = await db.auth.getSession();
-  if (!data.session) return;
+  const user = await userReady;
+  if (!user) return; // guard.js sends them to the login page
+
+  if (user.name) document.querySelector("#welcome").textContent = `Welcome, ${user.name}`;
 
   const { data: reports, error } = await db
     .from("incident_reports")
-    .select("title, category, status") // category added
-    .eq("user_id", data.session.user.id)
+    .select("title, category, status, incident_at")
+    .eq("user_id", user.id)
     .order("created_at", { ascending: false });
 
   if (error) {
-    summary.textContent = "Could not load your reports.";
     console.error(error);
+    list.replaceChildren(make("p", "empty", "Could not load your reports. Refresh the page to try again."));
     return;
   }
 
-  summary.textContent = `You have ${reports.length} ${reports.length === 1 ? "report" : "reports"}.`;
+  const count = (status) => reports.filter((report) => report.status === status).length;
+  summary.textContent = `${count("pending")} waiting for review, ${count("needs_correction")} to correct, ${count("verified")} on the map.`;
 
-  for (const report of reports) {
-    const card = document.createElement("div");
-    card.className = "card";
+  list.replaceChildren();
+  if (reports.length === 0) {
+    list.append(make("p", "empty muted", "You haven't reported anything yet. When you see a flood or another incident, report it here."));
+  }
 
-    const title = document.createElement("h3");
-    title.textContent = report.title;
-
-    // New: show the category
-    const category = document.createElement("p");
-    category.textContent = report.category.replaceAll("_", " ");
-
-    const status = document.createElement("span");
-    status.className = `status ${report.status}`;
-    status.textContent = report.status.replaceAll("_", " ");
-
-    card.append(title, category, status);
-    list.append(card);
+  for (const report of reports.slice(0, 5)) {
+    const item = makeReportItem(report);
+    item.append(makeStatus(report.status));
+    list.append(item);
   }
 }
 

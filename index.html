@@ -3,44 +3,74 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>SafeMap</title>
-  <link rel="stylesheet" href="css/style.css">
+  <title>SafeMap | La Castellana flood and incident map</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@90..100,400..700&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
+  <div class="alert-bar">SafeMap is not a rescue service. In an emergency, <a href="tel:911">call 911</a>.</div>
+
   <header class="navbar">
-    <a class="logo" href="index.html">SafeMap</a>
-    <nav class="nav-links">
-      <a href="map.html">Map</a>
-      <a href="login.html">Log in</a>
-      <a href="register.html">Register</a>
-    </nav>
+    <a class="logo" href="/index.html">
+      <svg width="28" height="32" viewBox="0 0 28 32" aria-hidden="true">
+        <path d="M14 31C6 22 2 17 2 12a12 12 0 0 1 24 0c0 5-4 10-12 19z" fill="white"/>
+        <path d="M6 11c2.7-2.5 5.3-2.5 8 0s5.3 2.5 8 0M6 16c2.7-2.5 5.3-2.5 8 0s5.3 2.5 8 0" fill="none" stroke="#10294a" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+      SafeMap
+    </a>
+    <nav class="nav-links" id="nav" aria-label="Main menu"></nav>
   </header>
 
-  <main>
-    <h1>Know what's happening near you</h1>
-    <p>Community flood and incident reporting</p>
-    <p class="emergency">SafeMap is not a rescue service. In an emergency, call 911.</p>
+  <main class="page">
+    <section class="hero">
+      <div class="hero-text">
+        <h1>Floods and incidents in La Castellana, on one map</h1>
+        <p>Residents report what they see. An administrator checks each report before it appears here.</p>
+        <div class="button-row">
+          <a class="button" href="/report.html">Report an incident</a>
+          <a class="button button-light" href="/map.html">Open the full map</a>
+        </div>
+      </div>
+      <div id="map" class="map"></div>
+    </section>
 
-    <div class="actions">
-  <a class="button" href="map.html">View the map</a>
-  <a class="button button-light" href="register.html">Create an account</a>
-</div>
+    <div class="home-columns">
+      <section>
+        <div class="section-top">
+          <h2>Latest verified reports</h2>
+          <a href="/map.html">See all</a>
+        </div>
+        <div id="latest" class="panel">
+          <p class="empty muted">Loading reports...</p>
+        </div>
+      </section>
 
-<h2>How it works</h2>
-<div class="steps">
-  <div class="card">
-    <h3>1. Report</h3>
-    <p>Pin the location and describe what happened.</p>
-  </div>
-  <div class="card">
-    <h3>2. Verify</h3>
-    <p>An administrator reviews the report.</p>
-  </div>
-  <div class="card">
-    <h3>3. Stay Informed</h3>
-    <p>See verified reports in your area on the map.</p>
-  </div>
-</div>
+      <section>
+        <div class="section-top">
+          <h2>How it works</h2>
+        </div>
+        <ol class="how">
+          <li><strong>Report.</strong> Pin the location, describe what happened, and add a photo if it's safe.</li>
+          <li><strong>Review.</strong> An administrator verifies the report, rejects it, or asks for more details.</li>
+          <li><strong>Stay informed.</strong> Verified reports appear on the map for everyone.</li>
+        </ol>
+        <p class="muted">An empty area doesn't mean it's safe. It only means there are no verified reports there.</p>
+      </section>
+    </div>
   </main>
+
+  <!-- Order matters: each script uses the ones above it -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="/js/supabase.js"></script>
+  <script src="/js/shared.js"></script>
+  <script src="/js/nav.js"></script>
+  <script src="/js/photos.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="/js/map-tools.js"></script>
+  <script src="/js/home.js"></script>
 </body>
 </html>

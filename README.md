@@ -9,6 +9,7 @@ Student project. It is not a rescue service. In an emergency, call 911.
 - Residents report incidents with a location and an optional photo
 - Administrators verify, reject, or ask for corrections
 - Everyone can see verified reports on a map
+- Can be added to a phone's home screen and opened like an app
 
 ## Built with
 HTML, CSS, JavaScript, Leaflet, OpenStreetMap, and Supabase

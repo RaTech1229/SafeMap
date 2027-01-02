@@ -2,9 +2,17 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Report an incident | SafeMap</title>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <!-- Lets people add SafeMap to their phone like an app -->
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/images/icon-180.png">
+  <meta name="apple-mobile-web-app-title" content="SafeMap">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#2d1457">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap">
@@ -92,6 +100,7 @@
   <script src="/js/supabase.js"></script>
   <script src="/js/shared.js"></script>
   <script src="/js/nav.js"></script>
+  <script src="/js/app.js"></script>
   <script src="/js/guard.js"></script>
   <script src="/js/photos.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>

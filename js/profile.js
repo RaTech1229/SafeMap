@@ -26,4 +26,6 @@ form.addEventListener("submit", async function (event) {
   else showMessage(message, "Your name was updated.", "success");
 });
 
+document.querySelector("#profile-logout").addEventListener("click", logOut);
+
 loadProfile();

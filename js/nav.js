@@ -15,8 +15,8 @@ const pages = {
 
 const menus = {
   visitor: [pages.home, pages.map, pages.login, pages.register],
-  resident: [pages.dashboard, pages.report, pages.myReports, pages.map, pages.profile],
-  admin: [pages.review, pages.report, pages.myReports, pages.map, pages.profile],
+  resident: [pages.dashboard, pages.map, pages.report, pages.myReports, pages.profile],
+  admin: [pages.review, pages.map, pages.report, pages.myReports, pages.profile],
 };
 
 // Gives back the logged-in user, or null for a visitor
@@ -44,10 +44,17 @@ function cleanPath(path) {
   return path === "/" ? "/index" : path.replace(".html", "");
 }
 
-function buildMenu(user) {
-  const nav = document.querySelector("#nav");
+async function logOut() {
+  await db.auth.signOut();
+  window.location.replace("/login.html");
+}
 
-  for (const page of menus[user ? user.role : "visitor"]) {
+// menuName is "visitor", "resident", or "admin"
+function buildMenu(menuName) {
+  const nav = document.querySelector("#nav");
+  nav.replaceChildren();
+
+  for (const page of menus[menuName]) {
     const link = make("a", "", page.label);
     link.href = page.path;
     // The icon drawings come from the list above, never from users, so this is safe
@@ -58,21 +65,29 @@ function buildMenu(user) {
     }
     nav.append(link);
   }
+}
 
-  if (user) {
-    const logout = make("button", "logout", "Log out");
-    logout.type = "button";
-    logout.addEventListener("click", async function () {
-      await db.auth.signOut();
-      window.location.replace("/login.html");
-    });
-    document.querySelector(".navbar").append(logout);
-  }
+// On phones this is hidden, and the Profile page has its own button
+function addLogoutButton() {
+  const logout = make("button", "logout", "Log out");
+  logout.type = "button";
+  logout.addEventListener("click", logOut);
+  document.querySelector(".navbar").append(logout);
 }
 
 // Other scripts can write "await userReady" to get the user without asking Supabase again
 const userReady = loadUser();
-userReady.then(buildMenu);
+
+// Show the same menu as last time right away, so it doesn't blink on every page
+const lastMenu = localStorage.getItem("lastMenu");
+if (menus[lastMenu]) buildMenu(lastMenu);
+
+userReady.then(function (user) {
+  const menuName = user ? user.role : "visitor";
+  if (menuName !== lastMenu) buildMenu(menuName);
+  localStorage.setItem("lastMenu", menuName);
+  if (user) addLogoutButton();
+});
 
 // Adds the same footer to every page
 function buildFooter() {

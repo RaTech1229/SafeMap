@@ -8,6 +8,18 @@ let allReports = [];
 const pinById = {}; // finds a pin from its report ID
 let myDot = null;
 
+// On phones, the list covers the map and this button switches between them
+const layout = document.querySelector(".map-layout");
+const listButton = document.querySelector("#list-button");
+
+function showList(open) {
+  layout.classList.toggle("show-list", open);
+  listButton.textContent = open ? "Show map" : "Show list";
+  listButton.setAttribute("aria-expanded", open);
+}
+
+listButton.addEventListener("click", () => showList(!layout.classList.contains("show-list")));
+
 function openReport(report, pin) {
   map.setView([report.latitude, report.longitude], 17, { animate: false });
   pin.openPopup();
@@ -22,7 +34,7 @@ for (const [key, category] of Object.entries(categories)) {
 
 function showReports() {
   const visible = allReports.filter(matchesFilters);
-  message.textContent = `Showing ${visible.length} of ${allReports.length} verified reports from the last ${DAYS_ON_MAP} days`;
+  message.textContent = `${visible.length} of ${allReports.length} verified reports, last ${DAYS_ON_MAP} days`;
 
   pins.clearLayers();
   list.replaceChildren();
@@ -40,6 +52,7 @@ function showReports() {
     const item = makeReportItem(report, "button");
     item.type = "button";
     item.addEventListener("click", function () {
+      showList(false); // on phones, go back to the map
       openReport(report, pin);
       document.querySelector("#map").scrollIntoView({ block: "nearest" });
     });

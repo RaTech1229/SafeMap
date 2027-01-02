@@ -2,16 +2,24 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Map | SafeMap</title>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <!-- Lets people add SafeMap to their phone like an app -->
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/images/icon-180.png">
+  <meta name="apple-mobile-web-app-title" content="SafeMap">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#2d1457">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
   <link rel="stylesheet" href="/css/style.css">
 </head>
-<body>
+<body class="map-page">
   <div class="alert-bar">SafeMap is not a rescue service. In an emergency, <a href="tel:911">call 911</a>.</div>
 
   <header class="navbar">
@@ -25,7 +33,7 @@
   <main class="map-layout">
     <section class="map-controls">
       <h1>Incident map</h1>
-      <input type="search" id="search" placeholder="Search by street or incident" aria-label="Search reports">
+      <input type="search" id="search" placeholder="Search reports" aria-label="Search reports">
       <select id="category-filter" aria-label="Filter by category" data-categories>
         <option value="">All categories</option>
       </select>
@@ -48,6 +56,9 @@
         <button id="town" class="button button-light button-small" type="button">Back to La Castellana</button>
       </div>
     </section>
+
+    <!-- Phones only: switches between the map and the list -->
+    <button id="list-button" class="button list-button" type="button" aria-expanded="false">Show list</button>
   </main>
 
   <!-- Order matters: each script uses the ones above it -->
@@ -55,6 +66,7 @@
   <script src="/js/supabase.js"></script>
   <script src="/js/shared.js"></script>
   <script src="/js/nav.js"></script>
+  <script src="/js/app.js"></script>
   <script src="/js/photos.js"></script>
   <script src="/js/filters.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>

@@ -2,13 +2,21 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>SafeMap | La Castellana flood and incident map</title>
   <meta name="description" content="A community map of floods, lahar, and other incidents in La Castellana, Negros Occidental.">
   <meta property="og:title" content="SafeMap La Castellana">
   <meta property="og:description" content="A community map of floods, lahar, and other incidents. Student project.">
   <meta property="og:image" content="https://safemap.ratocrisaaron.workers.dev/images/share.png">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <!-- Lets people add SafeMap to their phone like an app -->
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/images/icon-180.png">
+  <meta name="apple-mobile-web-app-title" content="SafeMap">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#2d1457">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap">
@@ -40,6 +48,16 @@
         <div class="hero-map">
           <div id="map" class="map"></div>
         </div>
+      </div>
+    </section>
+
+    <!-- js/app.js shows this on phones that haven't installed SafeMap yet -->
+    <section id="install" class="home-section install" hidden>
+      <img src="/images/icon-192.png" width="64" height="64" alt="">
+      <div>
+        <h2>Add SafeMap to your phone</h2>
+        <p id="install-text">Open it from your home screen like an app.</p>
+        <button id="install-button" class="button" type="button" hidden>Add to home screen</button>
       </div>
     </section>
 
@@ -98,6 +116,7 @@
   <script src="/js/supabase.js"></script>
   <script src="/js/shared.js"></script>
   <script src="/js/nav.js"></script>
+  <script src="/js/app.js"></script>
   <script src="/js/photos.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="/js/map-tools.js"></script>

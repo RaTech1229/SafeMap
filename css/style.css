@@ -332,6 +332,10 @@ main {
   font-size: 0.95rem;
 }
 
+.button:active {
+  transform: scale(0.98);
+}
+
 .button:disabled {
   opacity: 0.6;
   cursor: default;
@@ -724,6 +728,15 @@ input::file-selector-button {
   height: 150px;
   object-fit: cover;
   border-radius: 6px;
+}
+
+/* ---------- ADD TO HOME SCREEN (phones only) ---------- */
+.install {
+  display: none;
+}
+
+.list-button {
+  display: none;
 }
 
 /* ---------- MAP PAGE: list on the left, map on the right ---------- */
@@ -1166,12 +1179,38 @@ thead th {
 /* ---------- PHONES ---------- */
 @media (max-width: 700px) {
   body {
+    min-height: 100dvh;
     padding-bottom: calc(66px + env(safe-area-inset-bottom)); /* room for the tab bar */
+    -webkit-tap-highlight-color: transparent;
   }
 
+  /* The logo bar goes first and stays at the top while scrolling */
   .navbar {
-    min-height: 60px;
-    padding: 0 16px;
+    order: -1;
+    position: sticky;
+    z-index: 9;
+    top: 0;
+    min-height: calc(56px + env(safe-area-inset-top));
+    padding: env(safe-area-inset-top) 16px 0;
+  }
+
+  .logo {
+    font-size: 1.25rem;
+  }
+
+  .logo img {
+    width: 30px;
+    height: 36px;
+  }
+
+  .logout {
+    display: none; /* it's on the Profile page */
+  }
+
+  .alert-bar {
+    padding: 6px 8px;
+    font-size: clamp(0.7rem, 3.3vw, 0.9rem);
+    white-space: nowrap;
   }
 
   /* The menu becomes a tab bar at the bottom, easy to reach with a thumb */
@@ -1182,7 +1221,7 @@ thead th {
     bottom: 0;
     left: 0;
     gap: 0;
-    min-height: 66px;
+    min-height: calc(66px + env(safe-area-inset-bottom));
     padding-bottom: env(safe-area-inset-bottom);
     border-top: 1px solid var(--line);
     background: var(--white);
@@ -1211,6 +1250,132 @@ thead th {
     display: block;
     width: 24px;
     height: 24px;
+  }
+
+  /* Report is the main action, so it gets a round gold button */
+  .nav-links a[href="/report.html"] {
+    border-color: transparent;
+    color: var(--night);
+    font-weight: 600;
+  }
+
+  .nav-links a[href="/report.html"] svg {
+    width: 50px;
+    height: 50px;
+    margin-top: -26px;
+    padding: 11px;
+    border: 3px solid var(--white);
+    border-radius: 50%;
+    background: var(--gold);
+    box-shadow: 0 2px 8px rgba(45, 20, 87, 0.3);
+  }
+
+  .nav-links a[href="/report.html"][aria-current="page"] svg {
+    background: var(--night);
+    color: var(--white);
+  }
+
+  /* The map fills the screen between the top bar and the tab bar */
+  .map-page {
+    height: 100dvh;
+    overflow: hidden;
+  }
+
+  .map-page .footer {
+    display: none;
+  }
+
+  .map-layout {
+    flex: 1;
+    grid-template-areas: "controls" "map";
+    grid-template-rows: auto minmax(0, 1fr);
+    min-height: 0;
+  }
+
+  .map-page .map-controls {
+    grid-template-columns: 3fr 2fr;
+    gap: 8px;
+    padding: 10px 12px;
+  }
+
+  /* Hidden on screen, still read by screen readers */
+  .map-controls h1 {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .map-controls p {
+    font-size: 0.85rem;
+  }
+
+  .map-list {
+    grid-area: map;
+    z-index: 2;
+    visibility: hidden;
+    padding-bottom: 116px; /* room for the button */
+  }
+
+  /* Keeps the map credit clear of the round Report button */
+  .map-page .leaflet-bottom {
+    bottom: 26px;
+  }
+
+  /* While a report is open, the buttons step out of its way */
+  .map-layout:has(.leaflet-popup) .map-buttons,
+  .map-layout:not(.show-list):has(.leaflet-popup) .list-button {
+    display: none;
+  }
+
+  .show-list .map-list {
+    visibility: visible;
+  }
+
+  .list-button {
+    display: inline-flex;
+    grid-area: map;
+    z-index: 3;
+    align-self: end;
+    justify-self: center;
+    margin-bottom: 58px;
+    border: 2px solid var(--white);
+    border-radius: 24px;
+    box-shadow: 0 3px 10px rgba(45, 20, 87, 0.35);
+  }
+
+  .install {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+  }
+
+  .install img {
+    flex-shrink: 0;
+    border-radius: 14px;
+  }
+
+  .install p {
+    margin: 6px 0 12px;
+  }
+
+  .install + .home-section {
+    padding-top: 0;
+  }
+
+  /* Pop-up windows slide to the bottom, near the thumb */
+  dialog {
+    width: 100%;
+    max-width: 100%;
+    max-height: 90dvh;
+    margin: auto 0 0;
+    padding: 24px 16px calc(24px + env(safe-area-inset-bottom));
+    border-radius: 18px 18px 0 0;
+  }
+
+  dialog .button-row .button {
+    flex: 1;
   }
 
   .page, .home-section, .band-inner {
@@ -1346,7 +1511,7 @@ thead th {
   }
 
   .footer {
-    padding: 24px 16px;
+    padding: 24px 16px 44px;
   }
 
   .footer p {

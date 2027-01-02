@@ -1,0 +1,21 @@
+{
+  "id": "/",
+  "name": "SafeMap La Castellana",
+  "short_name": "SafeMap",
+  "description": "A community map of floods, lahar, and other incidents in La Castellana, Negros Occidental.",
+  "lang": "en",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#2d1457",
+  "theme_color": "#2d1457",
+  "icons": [
+    { "src": "/images/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/images/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/images/icon-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Report an incident", "url": "/report.html" },
+    { "name": "Open the map", "url": "/map.html" }
+  ]
+}

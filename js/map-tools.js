@@ -3,6 +3,7 @@
 // La Castellana, Negros Occidental. Every map starts here.
 const TOWN_CENTER = [10.323, 123.0187];
 const TOWN_ZOOM = 15;
+const DAYS_ON_MAP = 14; // older reports are hidden from the public maps
 
 function createMap(elementId) {
   const map = L.map(elementId).setView(TOWN_CENTER, TOWN_ZOOM);
@@ -63,12 +64,15 @@ function makePopup(report) {
   return box;
 }
 
-// Gets the verified reports, newest first
+// Gets the recent verified reports, newest first
 async function getVerifiedReports() {
+  const oldest = new Date(Date.now() - DAYS_ON_MAP * 24 * 60 * 60 * 1000);
+
   const { data, error } = await db
     .from("incident_reports")
     .select("photo_path, id, title, category, description, incident_at, latitude, longitude")
     .eq("status", "verified")
+    .gte("incident_at", oldest.toISOString())
     .order("incident_at", { ascending: false });
 
   if (error) throw error;

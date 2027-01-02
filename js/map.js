@@ -22,7 +22,7 @@ for (const [key, category] of Object.entries(categories)) {
 
 function showReports() {
   const visible = allReports.filter(matchesFilters);
-  message.textContent = `Showing ${visible.length} of ${allReports.length} verified reports`;
+  message.textContent = `Showing ${visible.length} of ${allReports.length} verified reports from the last ${DAYS_ON_MAP} days`;
 
   pins.clearLayers();
   list.replaceChildren();

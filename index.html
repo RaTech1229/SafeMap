@@ -4,6 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>SafeMap | La Castellana flood and incident map</title>
+  <meta name="description" content="A community map of floods, lahar, and other incidents in La Castellana, Negros Occidental.">
+  <meta property="og:title" content="SafeMap La Castellana">
+  <meta property="og:description" content="A community map of floods, lahar, and other incidents. Student project.">
+  <meta property="og:image" content="https://safemap.ratocrisaaron.workers.dev/images/share.png">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,27 +20,26 @@
 
   <header class="navbar">
     <a class="logo" href="/index.html">
-      <svg width="28" height="32" viewBox="0 0 28 32" aria-hidden="true">
-        <path d="M14 31C6 22 2 17 2 12a12 12 0 0 1 24 0c0 5-4 10-12 19z" fill="#ffc531"/>
-        <path d="M6 11c2.7-2.5 5.3-2.5 8 0s5.3 2.5 8 0M6 16c2.7-2.5 5.3-2.5 8 0s5.3 2.5 8 0" fill="none" stroke="#0b2740" stroke-width="2.5" stroke-linecap="round"/>
-      </svg>
-      SafeMap
+      <img src="/images/logo-mark.svg" width="36" height="43" alt="">
+      <span class="logo-text">SafeMap <span>La Castellana</span></span>
     </a>
     <nav class="nav-links" id="nav" aria-label="Main menu"></nav>
   </header>
 
   <main>
-    <section class="hero">
-      <div class="hero-text waves">
-        <h1>See what's happening in La&nbsp;Castellana</h1>
-        <p>A live map of floods, accidents, and other incidents, reported by residents and checked by an administrator.</p>
-        <div class="button-row">
-          <a class="button button-amber" href="/report.html">Report an incident</a>
-          <a class="button button-outline" href="/map.html">Open the full map</a>
+    <section class="hero scene">
+      <div class="hero-inner">
+        <div class="hero-text">
+          <h1>See what's happening in La&nbsp;Castellana</h1>
+          <p>Floods, lahar, ashfall, and road incidents across town, reported by residents and checked by an administrator.</p>
+          <div class="button-row">
+            <a class="button button-gold" href="/report.html">Report an incident</a>
+            <a class="button button-white" href="/map.html">Open the full map</a>
+          </div>
         </div>
-      </div>
-      <div class="hero-map">
-        <div id="map" class="map"></div>
+        <div class="hero-map">
+          <div id="map" class="map"></div>
+        </div>
       </div>
     </section>
 
@@ -57,8 +60,10 @@
           <li>An empty area doesn't mean it's safe. It only means there are no verified reports there.</li>
           <li>Conditions change fast, so check when each report was made.</li>
           <li>Don't walk or drive through floodwater.</li>
-          <li>Follow announcements from your local government.</li>
+          <li>After heavy rain, stay away from rivers that flow from Kanlaon. Lahar can arrive fast.</li>
         </ul>
+        <h3>Official updates</h3>
+        <p><a href="https://www.phivolcs.dost.gov.ph" target="_blank" rel="noopener">PHIVOLCS</a> for Kanlaon, and <a href="https://www.pagasa.dost.gov.ph" target="_blank" rel="noopener">PAGASA</a> for weather.</p>
       </aside>
     </section>
 

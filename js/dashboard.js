@@ -5,7 +5,7 @@ async function loadReports() {
   const user = await userReady;
   if (!user) return; // guard.js sends them to the login page
 
-  if (user.name) document.querySelector("#welcome").textContent = `Welcome, ${user.name}`;
+  if (user.name) document.querySelector("#welcome").textContent = `Maayong adlaw, ${user.name}!`;
 
   const { data: reports, error } = await db
     .from("incident_reports")

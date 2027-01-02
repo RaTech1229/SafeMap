@@ -10,6 +10,14 @@ const categories = {
     label: "Flash flood", color: "#0b2f6b",
     icon: '<path d="M13 2 7 10h5l-2 6 7-9h-5zM2 20c3-2 5-2 7 0s5 2 7 0 4-2 6 0"/>',
   },
+  lahar: {
+    label: "Lahar", color: "#8a1f5c",
+    icon: '<path d="M2 12 9 3l3 2 3-2 7 9M8 21c0-3 3-3 3-6s-2-3-1-5M14 21c0-3 3-3 3-6"/>',
+  },
+  ashfall: {
+    label: "Ashfall", color: "#5d6872",
+    icon: '<path d="M7 13a4 4 0 0 1 0-8 5 5 0 0 1 9 0 4 4 0 0 1 1 8zM7 17v.5M12 17v.5M17 17v.5M9.5 21v.5M14.5 21v.5"/>',
+  },
   road_accident: {
     label: "Road accident", color: "#a85400",
     icon: '<path d="M3 16v-4l3-6h12l3 6v4zM3 12h18M6 16v3M18 16v3"/>',
@@ -27,11 +35,11 @@ const categories = {
     icon: '<path d="M12 2c1 5 6 7 6 13a6 6 0 0 1-12 0c0-3 2-4 3-7 2 1 3 2 3 4 1-3 1-6 0-10z"/>',
   },
   infrastructure_damage: {
-    label: "Infrastructure damage", color: "#6b35a3",
+    label: "Infrastructure damage", color: "#0b6f77",
     icon: '<path d="M2 9h20M5 9v11M19 9v11M10 9l3 4-3 3 2 4"/>',
   },
   other_emergency: {
-    label: "Other emergency", color: "#3f4b57",
+    label: "Other emergency", color: "#22303c",
     icon: '<path d="M12 3v11M12 19v1"/>',
   },
 };

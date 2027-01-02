@@ -14,7 +14,7 @@ const listButton = document.querySelector("#list-button");
 
 function showList(open) {
   layout.classList.toggle("show-list", open);
-  listButton.textContent = open ? "Show map" : "Show list";
+  listButton.textContent = open ? t("Show map") : t("Show list");
   listButton.setAttribute("aria-expanded", open);
 }
 
@@ -34,13 +34,17 @@ for (const [key, category] of Object.entries(categories)) {
 
 function showReports() {
   const visible = allReports.filter(matchesFilters);
-  message.textContent = `${visible.length} of ${allReports.length} verified reports, last ${DAYS_ON_MAP} days`;
+  message.textContent = t("{count} of {total} verified reports, last {days} days", {
+    count: visible.length,
+    total: allReports.length,
+    days: DAYS_ON_MAP,
+  });
 
   pins.clearLayers();
   list.replaceChildren();
 
   if (visible.length === 0) {
-    const text = allReports.length === 0 ? "No verified reports right now." : "No reports match. Try another search or category.";
+    const text = allReports.length === 0 ? t("No verified reports right now.") : t("No reports match. Try another search or category.");
     list.append(make("p", "empty muted", text));
   }
 
@@ -69,12 +73,12 @@ document.querySelector("#near-me").addEventListener("click", function () {
     function (lat, lng) {
       if (myDot) myDot.remove();
       myDot = L.circleMarker([lat, lng], { radius: 9, color: "white", weight: 3, fillColor: "#1a73e8", fillOpacity: 1 })
-        .bindPopup("You are about here")
+        .bindPopup(t("You are about here"))
         .addTo(map);
       map.setView([lat, lng], 16);
     },
     function () {
-      message.textContent = "Could not get your location. Allow location access in your browser, then try again.";
+      message.textContent = t("Could not get your location. Allow location access in your browser, then try again.");
     }
   );
 });
@@ -90,7 +94,7 @@ async function start() {
     if (wanted) openReport(wanted, pinById[wanted.id]);
   } catch (error) {
     console.error(error);
-    message.textContent = "Could not load the reports. Refresh the page to try again.";
+    message.textContent = t("Could not load the reports. Refresh the page to try again.");
   }
 }
 

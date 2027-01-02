@@ -101,6 +101,50 @@ async function deleteReport(report) {
   loadReports();
 }
 
+// ---------- SIMILAR REPORTS ----------
+// Two reports are similar if they have the same kind of incident, close together, around the same time
+const NEARBY_METERS = 500;
+const NEARBY_HOURS = 12;
+const openStatuses = ["pending", "needs_correction", "verified"];
+
+// People often mix these two up, so count them as the same kind
+function getKind(report) {
+  return report.category === "flash_flood" ? "flood" : report.category;
+}
+
+// Good enough for short distances: one degree is about 111,320 meters
+function getMeters(a, b) {
+  const north = (a.latitude - b.latitude) * 111320;
+  const east = (a.longitude - b.longitude) * 111320 * Math.cos((a.latitude * Math.PI) / 180);
+  return Math.hypot(north, east);
+}
+
+function findSimilar(report) {
+  if (!openStatuses.includes(report.status)) return [];
+
+  return allReports.filter(function (other) {
+    const hours = Math.abs(new Date(report.incident_at) - new Date(other.incident_at)) / (1000 * 60 * 60);
+    return (
+      other.id !== report.id &&
+      openStatuses.includes(other.status) &&
+      getKind(other) === getKind(report) &&
+      hours <= NEARBY_HOURS &&
+      getMeters(report, other) <= NEARBY_METERS
+    );
+  });
+}
+
+function makeSimilarBox(report, similar) {
+  const box = make("details", "similar");
+  const list = make("ul");
+  for (const other of similar) {
+    const meters = Math.round(getMeters(report, other) / 10) * 10;
+    list.append(make("li", "", `${other.title} (${statusLabels[other.status]}), ${meters} m away, ${formatDate(other.incident_at)}`));
+  }
+  box.append(make("summary", "", similar.length === 1 ? "1 similar report nearby" : `${similar.length} similar reports nearby`), list);
+  return box;
+}
+
 // ---------- TABLE ----------
 function makeCell(...content) {
   const cell = make("td");
@@ -113,6 +157,8 @@ function makeRow(report) {
   category.prepend(makeBadge(report.category));
 
   const reportCell = makeCell(make("strong", "", report.title), make("p", "", report.description));
+  const similar = findSimilar(report);
+  if (similar.length > 0) reportCell.append(makeSimilarBox(report, similar));
   if (report.photo_path) addPhoto(reportCell, report.photo_path);
 
   const link = make("a", "", "Open map");

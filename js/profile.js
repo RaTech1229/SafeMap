@@ -9,7 +9,7 @@ async function loadProfile() {
   const { data } = await db.auth.getSession();
   nameInput.value = user.name;
   document.querySelector("#email").textContent = data.session.user.email;
-  document.querySelector("#role").textContent = user.role === "admin" ? "Administrator" : "Resident";
+  document.querySelector("#role").textContent = user.role === "admin" ? t("Administrator") : t("Resident");
 }
 
 form.addEventListener("submit", async function (event) {

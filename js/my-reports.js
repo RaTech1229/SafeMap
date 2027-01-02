@@ -19,7 +19,7 @@ function openEditForm(report) {
 }
 
 async function withdrawReport(report) {
-  if (!window.confirm(`Withdraw "${report.title}"? You can't undo this.`)) return;
+  if (!window.confirm(t('Withdraw "{title}"? You can\'t undo this.', { title: report.title }))) return;
 
   const { error } = await db.rpc("withdraw_my_report", { p_report_id: report.id });
   if (error) showMessage(message, error.message, "error");
@@ -42,25 +42,29 @@ function makeCard(report) {
   const category = make("span", "category", categories[report.category].label);
   category.prepend(makeBadge(report.category));
 
+  const labels = make("div", "labels");
+  if (!report.update_seen) labels.append(make("span", "status new", t("New")));
+  labels.append(makeStatus(report.status));
+
   text.append(
-    makeStatus(report.status),
+    labels,
     make("h2", "", report.title),
     category,
     make("p", "", report.description),
-    make("p", "muted", `Happened ${formatDate(report.incident_at)}`)
+    make("p", "muted", t("Happened {date}", { date: formatDate(report.incident_at) }))
   );
 
   // Show the admin's latest remark if it explains the current status
   const review = report.report_reviews[0];
   if (review && review.remarks && review.action === report.status) {
-    text.append(make("p", "remark", `Administrator: ${review.remarks}`));
+    text.append(make("p", "remark", t("Administrator: {remarks}", { remarks: review.remarks })));
   }
 
   if (report.status === "pending" || report.status === "needs_correction") {
     const buttons = make("div", "button-row");
     buttons.append(
-      makeButton("Edit", "button-light", () => openEditForm(report)),
-      makeButton("Withdraw", "button-danger", () => withdrawReport(report))
+      makeButton(t("Edit"), "button-light", () => openEditForm(report)),
+      makeButton(t("Withdraw"), "button-danger", () => withdrawReport(report))
     );
     text.append(buttons);
   }
@@ -77,22 +81,28 @@ async function loadReports() {
 
   const { data: reports, error } = await db
     .from("incident_reports")
-    .select("photo_path, id, title, category, description, incident_at, status, report_reviews(action, remarks, reviewed_at)")
+    .select("photo_path, id, title, category, description, incident_at, status, update_seen, report_reviews(action, remarks, reviewed_at)")
     .eq("user_id", session.user.id)
     .order("created_at", { ascending: false })
     .order("reviewed_at", { referencedTable: "report_reviews", ascending: false });
 
   if (error) {
     console.error(error);
-    list.replaceChildren(make("p", "empty", "Could not load your reports. Refresh the page to try again."));
+    list.replaceChildren(make("p", "empty", t("Could not load your reports. Refresh the page to try again.")));
     return;
   }
 
   list.replaceChildren();
   if (reports.length === 0) {
-    list.append(make("p", "empty muted", "You haven't reported anything yet."));
+    list.append(make("p", "empty muted", t("You haven't reported anything yet.")));
   }
   for (const report of reports) list.append(makeCard(report));
+
+  // They have now seen the updates, so the red number goes away on the next page
+  if (reports.some((report) => !report.update_seen)) {
+    const { error: seenError } = await db.rpc("mark_my_updates_seen");
+    if (seenError) console.error(seenError);
+  }
 }
 
 editForm.addEventListener("submit", async function (event) {

@@ -53,6 +53,10 @@ const statusLabels = {
   withdrawn: "Withdrawn",
 };
 
+// Show the names above in the chosen language (see js/language.js)
+for (const category of Object.values(categories)) category.label = t(category.label);
+for (const key of Object.keys(statusLabels)) statusLabels[key] = t(statusLabels[key]);
+
 // Makes an element in one line: make("p", "muted", "Hello")
 // It uses textContent, so text typed by users can never run as code.
 function make(tag, className, text) {
@@ -96,7 +100,7 @@ function makeReportItem(report, tag = "div") {
 
 // type is "error", "success", or nothing
 function showMessage(element, text, type = "") {
-  element.textContent = text;
+  element.textContent = t(text);
   element.className = `message ${type}`;
 }
 

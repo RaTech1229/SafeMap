@@ -8,7 +8,11 @@ Student project. It is not a rescue service. In an emergency, call 911.
 ## Features
 - Residents report incidents with a location and an optional photo
 - Administrators verify, reject, or ask for corrections
-- Everyone can see verified reports on a map
+- Everyone can see verified reports on a map, and confirm that an incident is still happening
+- Residents see a number in the menu when their report is reviewed
+- Administrators see similar reports nearby, so they can spot duplicates
+- A public statistics page with totals by category and month
+- English and Hiligaynon (translations are in `js/hiligaynon.js`)
 - Can be added to a phone's home screen and opened like an app
 
 ## Built with

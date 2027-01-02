@@ -51,17 +51,62 @@ function makePopup(report) {
     make("h3", "", report.title),
     category,
     make("p", "", report.description),
-    make("p", "muted", `Happened ${formatDate(report.incident_at)}`),
-    make("p", "muted", `Location: ${report.latitude.toFixed(5)}, ${report.longitude.toFixed(5)}`),
+    make("p", "muted", t("Happened {date}", { date: formatDate(report.incident_at) })),
+    make("p", "muted", t("Location: {place}", { place: `${report.latitude.toFixed(5)}, ${report.longitude.toFixed(5)}` })),
     makeStatus("verified")
   );
 
-  const hoursOld = (Date.now() - new Date(report.incident_at)) / (1000 * 60 * 60);
+  // A recent confirmation counts as news, so the warning isn't needed
+  const lastNews = new Date(report.last_confirmed_at ?? report.incident_at);
+  const hoursOld = (Date.now() - lastNews) / (1000 * 60 * 60);
   if (hoursOld > 24) {
-    box.append(make("p", "old-report", "Over 24 hours old. Conditions may have changed."));
+    box.append(make("p", "old-report", t("Over 24 hours old. Conditions may have changed.")));
   }
 
+  addConfirmButton(box, report);
   return box;
+}
+
+function describeConfirmations(report) {
+  const date = formatDate(report.last_confirmed_at);
+  return report.confirm_count === 1
+    ? t("1 person says it's still happening. Last confirmed {date}.", { date })
+    : t("{count} people say it's still happening. Last confirmed {date}.", { count: report.confirm_count, date });
+}
+
+// Lets people say that a verified incident isn't over yet
+function addConfirmButton(box, report) {
+  const info = make("p", "confirm-info");
+  info.setAttribute("role", "status");
+  if (report.confirm_count > 0) info.textContent = describeConfirmations(report);
+
+  const button = make("button", "button button-small button-light", t("Still happening"));
+  button.type = "button";
+  button.addEventListener("click", async function () {
+    if (!(await sessionReady)) {
+      const link = make("a", "", t("Log in first to confirm this."));
+      link.href = "/login.html";
+      info.replaceChildren(link);
+      return;
+    }
+
+    button.disabled = true;
+
+    // The database allows one confirmation per person, and not on their own report
+    const { data: total, error } = await db.rpc("confirm_report", { p_report_id: report.id });
+    if (error) {
+      info.textContent = t(error.message);
+      return;
+    }
+
+    report.confirm_count = total;
+    report.last_confirmed_at = new Date().toISOString();
+    info.textContent = describeConfirmations(report);
+    button.hidden = true;
+    box.querySelector(".old-report")?.remove();
+  });
+
+  box.append(info, button);
 }
 
 // Gets the recent verified reports, newest first
@@ -70,7 +115,7 @@ async function getVerifiedReports() {
 
   const { data, error } = await db
     .from("incident_reports")
-    .select("photo_path, id, title, category, description, incident_at, latitude, longitude")
+    .select("photo_path, id, title, category, description, incident_at, latitude, longitude, confirm_count, last_confirmed_at")
     .eq("status", "verified")
     .gte("incident_at", oldest.toISOString())
     .order("incident_at", { ascending: false });

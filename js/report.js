@@ -72,16 +72,16 @@ function describeLocation() {
   const { lat, lng } = marker.getLatLng();
   const kilometers = map.distance([lat, lng], TOWN_CENTER) / 1000;
 
-  locationText.textContent = `Pinned at ${lat.toFixed(5)}, ${lng.toFixed(5)}. Drag the pin to adjust it.`;
+  locationText.textContent = t("Pinned at {place}. Drag the pin to adjust it.", { place: `${lat.toFixed(5)}, ${lng.toFixed(5)}` });
   if (kilometers > 25) {
-    locationText.textContent += ` This is ${Math.round(kilometers)} km from La Castellana, so please check it.`;
+    locationText.textContent += " " + t("This is {distance} km from La Castellana, so please check it.", { distance: Math.round(kilometers) });
   }
 }
 
 function clearLocation() {
   if (marker) marker.remove();
   marker = null;
-  locationText.textContent = "Tap the map where it happened.";
+  locationText.textContent = t("Tap the map where it happened.");
 }
 
 map.on("click", function (event) {
@@ -89,14 +89,14 @@ map.on("click", function (event) {
 });
 
 document.querySelector("#locate").addEventListener("click", function () {
-  locationText.textContent = "Finding your location...";
+  locationText.textContent = t("Finding your location...");
   findMe(
     function (lat, lng) {
       setLocation(lat, lng);
       map.setView([lat, lng], 17);
     },
     function () {
-      locationText.textContent = "Could not get your location. Tap the map instead.";
+      locationText.textContent = t("Could not get your location. Tap the map instead.");
     }
   );
 });
@@ -120,7 +120,7 @@ form.addEventListener("submit", async function (event) {
     clearPhoto();
     clearLocation();
     showMessage(message, "Report sent. An administrator will review it before it appears on the map. ", "success");
-    const link = make("a", "", "See my reports");
+    const link = make("a", "", t("See my reports"));
     link.href = "/my-reports.html";
     message.append(link);
   } catch (error) {

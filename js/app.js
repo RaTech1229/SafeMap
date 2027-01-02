@@ -58,8 +58,8 @@ if (installBox && !isInstalled) {
   const installButton = document.querySelector("#install-button");
 
   installText.textContent = isIphone
-    ? "Open this page in Safari, tap Share, then tap Add to Home Screen."
-    : "Open this page in Chrome, tap the ⋮ menu, then tap Add to Home screen.";
+    ? t("Open this page in Safari, tap Share, then tap Add to Home Screen.")
+    : t("Open this page in Chrome, tap the ⋮ menu, then tap Add to Home screen.");
   installBox.hidden = false;
 
   // Chrome on Android tells us when it can show its own install window
@@ -68,7 +68,7 @@ if (installBox && !isInstalled) {
   window.addEventListener("beforeinstallprompt", function (event) {
     event.preventDefault();
     installPrompt = event;
-    installText.textContent = "Open it from your home screen like an app.";
+    installText.textContent = t("Open it from your home screen like an app.");
     installButton.hidden = false;
   });
 

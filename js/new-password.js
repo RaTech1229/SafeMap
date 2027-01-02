@@ -8,7 +8,7 @@ userReady.then(function (user) {
 
   submitButton.disabled = true;
   showMessage(message, "This link is old or was already used. ", "error");
-  const link = make("a", "", "Get a new one");
+  const link = make("a", "", t("Get a new one"));
   link.href = "/forgot-password.html";
   message.append(link);
 });
@@ -33,7 +33,7 @@ form.addEventListener("submit", async function (event) {
   }
 
   showMessage(message, "Your password was changed. ", "success");
-  const link = make("a", "", "Continue to SafeMap");
+  const link = make("a", "", t("Continue to SafeMap"));
   link.href = "/dashboard.html";
   message.append(link);
 });

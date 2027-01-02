@@ -171,6 +171,34 @@ main {
   cursor: pointer;
 }
 
+.language-button {
+  min-height: 44px;
+  padding: 0 10px;
+  border: 0;
+  background: transparent;
+  color: var(--gold);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+/* The red number on My reports */
+.update-count {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-width: 22px;
+  height: 22px;
+  margin-left: 6px;
+  padding: 0 5px;
+  border-radius: 11px;
+  background: var(--red);
+  color: var(--white);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
 .logout:hover {
   background: var(--night-light);
 }
@@ -1031,7 +1059,132 @@ dialog::backdrop {
   background: rgba(45, 20, 87, 0.6);
 }
 
+.labels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.status.new {
+  background: var(--red);
+  color: var(--white);
+}
+
+.confirm-info:empty {
+  display: none;
+}
+
+/* ---------- STATISTICS ---------- */
+.statistics h2 {
+  margin: 40px 0 16px;
+}
+
+.statistics > .muted {
+  margin-top: 32px;
+}
+
+.stat-tiles {
+  display: flex;
+  gap: 48px;
+}
+
+.stat-tile strong {
+  display: block;
+  color: var(--night);
+  font-size: 3.2rem;
+  font-weight: 800;
+  font-stretch: 112%;
+  line-height: 1;
+}
+
+.bar-chart, .month-chart {
+  max-width: 820px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bar-chart li {
+  display: grid;
+  grid-template-columns: 250px minmax(0, 1fr);
+  align-items: center;
+  gap: 16px;
+  padding: 8px 0;
+}
+
+.bar-chart .category {
+  line-height: 1.2;
+}
+
+.bar-track {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-right: 40px; /* room for the number */
+}
+
+.bar {
+  flex-shrink: 0;
+  height: 18px;
+  border-radius: 0 4px 4px 0;
+  background: var(--night-light);
+}
+
+.month-chart {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  align-items: end;
+  gap: 12px;
+}
+
+.month-chart li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.month-column {
+  width: min(40px, 70%);
+  margin-top: 6px;
+  border-radius: 4px 4px 0 0;
+  background: var(--night-light);
+}
+
+.month-name {
+  align-self: stretch;
+  margin-right: -12px; /* joins the line under the columns */
+  padding-top: 8px;
+  border-top: 1px solid var(--muted);
+  color: var(--muted);
+  font-size: 0.85rem;
+  line-height: 1.25;
+}
+
+.month-chart li:last-child .month-name {
+  margin-right: 0;
+}
+
 /* ---------- ADMIN ---------- */
+.similar {
+  margin-top: 8px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  background: var(--gold-light);
+  color: #5a3a00;
+  font-size: 0.95rem;
+}
+
+.similar summary {
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.similar ul {
+  margin: 8px 0 0;
+  padding-left: 18px;
+}
+
 .counts {
   display: flex;
   flex-wrap: wrap;
@@ -1099,6 +1252,11 @@ td {
   overflow-wrap: anywhere;
 }
 
+/* Keeps long category names in one piece */
+td .category {
+  overflow-wrap: normal;
+}
+
 td .report-photo {
   width: 160px;
   height: 110px;
@@ -1150,6 +1308,20 @@ thead th {
 
 /* ---------- TABLETS ---------- */
 @media (max-width: 900px) {
+  .navbar {
+    padding: 0 20px;
+  }
+
+  .nav-links a {
+    padding: 4px 8px 0;
+    font-size: 0.95rem;
+    white-space: nowrap;
+  }
+
+  .logout {
+    display: none; /* it's on the Profile page */
+  }
+
   .hero-inner, .home-columns, .report-form {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -1265,14 +1437,16 @@ thead th {
     height: 36px;
   }
 
-  .logout {
-    display: none; /* it's on the Profile page */
-  }
-
   .alert-bar {
     padding: 6px 8px;
     font-size: clamp(0.7rem, 3.3vw, 0.9rem);
     white-space: nowrap;
+  }
+
+  /* The Hiligaynon text is longer, so it may use two lines on small phones */
+  :lang(hil) .alert-bar {
+    font-size: clamp(0.75rem, 3.05vw, 0.9rem);
+    white-space: normal;
   }
 
   /* The menu becomes a tab bar at the bottom, easy to reach with a thumb */
@@ -1335,6 +1509,31 @@ thead th {
   .nav-links .report-tab[aria-current="page"] svg {
     background: var(--night);
     color: var(--white);
+  }
+
+  .nav-links .my-reports-tab {
+    position: relative;
+  }
+
+  .update-count {
+    position: absolute;
+    top: 4px;
+    left: calc(50% + 6px);
+    margin: 0;
+    border: 2px solid var(--white);
+  }
+
+  .bar-chart li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+  }
+
+  .month-chart {
+    gap: 6px;
+  }
+
+  .month-name {
+    margin-right: -6px;
   }
 
   /* The map fills the screen between the top bar and the tab bar */

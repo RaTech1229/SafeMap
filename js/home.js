@@ -18,7 +18,7 @@ async function showLatest() {
 
     latest.replaceChildren();
     if (reports.length === 0) {
-      latest.append(make("p", "empty muted", "No verified reports right now."));
+      latest.append(make("p", "empty muted", t("No verified reports right now.")));
     }
     for (const report of reports.slice(0, 5)) {
       const item = makeReportItem(report, "a");
@@ -27,7 +27,7 @@ async function showLatest() {
     }
   } catch (error) {
     console.error(error);
-    latest.replaceChildren(make("p", "empty", "Could not load the reports. Refresh the page to try again."));
+    latest.replaceChildren(make("p", "empty", t("Could not load the reports. Refresh the page to try again.")));
   }
 }
 

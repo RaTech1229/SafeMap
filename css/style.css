@@ -224,7 +224,7 @@ main {
 
 /* The drawing of Kanlaon, the cane fields, and the night sky */
 .scene {
-  background: var(--night) url("/images/scene.svg") 72% bottom / cover no-repeat;
+  background: var(--night) url("/images/scene.svg") 72% bottom / 1370px 650px no-repeat;
 }
 
 /* A string of lights under each page title */
@@ -507,6 +507,8 @@ input::file-selector-button {
 /* ---------- HOME ---------- */
 .hero {
   padding: 56px 0 0;
+  background-image: url("/images/scene-home.svg"); /* Kanlaon between the text and the map */
+  background-size: 100% 100%;
 }
 
 .hero-inner {
@@ -515,7 +517,7 @@ input::file-selector-button {
   gap: 48px;
   width: 100%;
   max-width: 1180px;
-  min-height: 620px;
+  min-height: 540px;
   margin: 0 auto;
   padding: 0 32px;
 }
@@ -541,10 +543,10 @@ input::file-selector-button {
   font-size: 1.15rem;
 }
 
-/* The map leaves the top of Kanlaon in view and hangs over the next section */
+/* The map leaves the top of Kanlaon in view */
 .hero-map {
   align-self: end;
-  margin-bottom: -48px;
+  margin-bottom: 110px; /* bigger number = map moves higher */
   padding: 6px;
   border-radius: 16px;
   background: var(--white);
@@ -552,12 +554,12 @@ input::file-selector-button {
 }
 
 .hero-map .map {
-  height: 400px;
+  height: 340px;
   border: 0;
 }
 
 .hero + .home-section {
-  padding-top: 104px;
+  padding-top: 84px;
 }
 
 .home-section {
@@ -1080,7 +1082,8 @@ thead th {
   /* Text on top, then the mountain, then the map */
   .hero {
     padding-top: 40px;
-    background-size: auto 620px;
+    background-image: url("/images/scene.svg");
+    background-size: 1305px 620px;
     background-position: 76% bottom;
   }
 
@@ -1091,6 +1094,10 @@ thead th {
 
   .hero h1 {
     max-width: 16ch;
+  }
+
+  .hero-map {
+    margin-bottom: -24px;
   }
 
   .hero-map .map, .where .map {
@@ -1227,7 +1234,7 @@ thead th {
 
   .hero {
     padding-top: 28px;
-    background-size: auto 520px;
+    background-size: 1095px 520px;
     background-position: 82% bottom;
   }
 

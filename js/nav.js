@@ -19,21 +19,29 @@ const menus = {
   admin: [pages.review, pages.map, pages.report, pages.myReports, pages.profile],
 };
 
-// Gives back the logged-in user, or null for a visitor
-async function loadUser() {
+// The login saved in this browser, or null. Pages that only need the user's ID can use this.
+async function getSession() {
   const { data } = await db.auth.getSession();
-  if (!data.session) return null;
+  return data.session;
+}
+
+const sessionReady = getSession();
+
+// Gives back the logged-in user with their name and role, or null for a visitor
+async function loadUser() {
+  const session = await getSession();
+  if (!session) return null;
 
   const { data: profile, error } = await db
     .from("profiles")
     .select("full_name, role")
-    .eq("id", data.session.user.id)
+    .eq("id", session.user.id)
     .single();
 
   if (error) console.error(error);
 
   return {
-    id: data.session.user.id,
+    id: session.user.id,
     name: profile?.full_name ?? "",
     role: profile?.role ?? "resident",
   };
@@ -55,7 +63,7 @@ function buildMenu(menuName) {
   nav.replaceChildren();
 
   for (const page of menus[menuName]) {
-    const link = make("a", "", page.label);
+    const link = make("a", page === pages.report ? "report-tab" : "", page.label);
     link.href = page.path;
     // The icon drawings come from the list above, never from users, so this is safe
     link.insertAdjacentHTML("afterbegin", `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${page.icon}"/></svg>`);

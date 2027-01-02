@@ -2,15 +2,17 @@ const list = document.querySelector("#report-list");
 const summary = document.querySelector("#summary");
 
 async function loadReports() {
-  const user = await userReady;
-  if (!user) return; // guard.js sends them to the login page
+  const session = await sessionReady;
+  if (!session) return; // guard.js sends them to the login page
 
-  if (user.name) document.querySelector("#welcome").textContent = `Maayong adlaw, ${user.name}!`;
+  userReady.then(function (user) {
+    if (user.name) document.querySelector("#welcome").textContent = `Maayong adlaw, ${user.name}!`;
+  });
 
   const { data: reports, error } = await db
     .from("incident_reports")
     .select("title, category, status, incident_at")
-    .eq("user_id", user.id)
+    .eq("user_id", session.user.id)
     .order("created_at", { ascending: false });
 
   if (error) {

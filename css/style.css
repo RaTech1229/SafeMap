@@ -347,6 +347,64 @@ main {
   gap: 8px;
 }
 
+/* Delete looks quieter than Reject, so nobody taps it by mistake */
+.button-delete {
+  border-color: transparent;
+  background: transparent;
+  color: var(--red);
+  text-decoration: underline;
+}
+
+.button-delete:hover {
+  background: #fbeae8;
+}
+
+/* ---------- LOADING ---------- */
+/* The gold bar at the top after tapping a link */
+.loading-bar {
+  position: fixed;
+  z-index: 20;
+  top: env(safe-area-inset-top);
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: var(--gold);
+  box-shadow: 0 1px 3px rgba(45, 20, 87, 0.4);
+  transform: scaleX(0);
+  transform-origin: left;
+  animation: loading-bar 6s cubic-bezier(0.05, 0.8, 0.2, 1) 80ms forwards;
+}
+
+@keyframes loading-bar {
+  to { transform: scaleX(0.94); }
+}
+
+/* Gray shapes where three reports will appear. The text is only for screen readers. */
+.loading-list {
+  height: 228px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 38px 38px, var(--line) 18px, transparent 18.5px) 0 0 / 100% 76px,
+    linear-gradient(var(--line), var(--line)) 70px 20px / 55% 14px no-repeat,
+    linear-gradient(var(--line), var(--line)) 70px 44px / 35% 12px no-repeat,
+    linear-gradient(var(--line), var(--line)) 70px 96px / 45% 14px no-repeat,
+    linear-gradient(var(--line), var(--line)) 70px 120px / 30% 12px no-repeat,
+    linear-gradient(var(--line), var(--line)) 70px 172px / 50% 14px no-repeat,
+    linear-gradient(var(--line), var(--line)) 70px 196px / 38% 12px no-repeat;
+  color: transparent;
+  animation: loading-list 1.2s ease-in-out infinite alternate;
+}
+
+@keyframes loading-list {
+  to { opacity: 0.45; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loading-list {
+    animation: none;
+  }
+}
+
 /* ---------- FORMS ---------- */
 label, legend {
   font-weight: 600;
@@ -388,6 +446,10 @@ textarea {
   border: 1px solid var(--line);
   border-radius: 8px;
   background: var(--white);
+}
+
+.filters + .message {
+  margin-bottom: 16px;
 }
 
 .message.error {
@@ -1253,13 +1315,13 @@ thead th {
   }
 
   /* Report is the main action, so it gets a round gold button */
-  .nav-links a[href="/report.html"] {
+  .nav-links .report-tab {
     border-color: transparent;
     color: var(--night);
     font-weight: 600;
   }
 
-  .nav-links a[href="/report.html"] svg {
+  .nav-links .report-tab svg {
     width: 50px;
     height: 50px;
     margin-top: -26px;
@@ -1270,7 +1332,7 @@ thead th {
     box-shadow: 0 2px 8px rgba(45, 20, 87, 0.3);
   }
 
-  .nav-links a[href="/report.html"][aria-current="page"] svg {
+  .nav-links .report-tab[aria-current="page"] svg {
     background: var(--night);
     color: var(--white);
   }

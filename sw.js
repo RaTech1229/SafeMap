@@ -24,10 +24,21 @@ const offlinePage = `<!DOCTYPE html>
 </body>
 </html>`;
 
+// Start getting the page while this file is still waking up
+self.addEventListener("activate", function (event) {
+  if (self.registration.navigationPreload) event.waitUntil(self.registration.navigationPreload.enable());
+});
+
 self.addEventListener("fetch", function (event) {
   if (event.request.mode !== "navigate") return; // only whole pages, not images or data
 
-  event.respondWith(
-    fetch(event.request).catch(() => new Response(offlinePage, { headers: { "Content-Type": "text/html; charset=utf-8" } }))
-  );
+  event.respondWith(getPage(event));
 });
+
+async function getPage(event) {
+  try {
+    return (await event.preloadResponse) || (await fetch(event.request));
+  } catch {
+    return new Response(offlinePage, { headers: { "Content-Type": "text/html; charset=utf-8" } });
+  }
+}

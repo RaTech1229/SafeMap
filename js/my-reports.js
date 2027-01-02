@@ -72,13 +72,13 @@ function makeCard(report) {
 }
 
 async function loadReports() {
-  const user = await userReady;
-  if (!user) return; // guard.js sends them to the login page
+  const session = await sessionReady;
+  if (!session) return; // guard.js sends them to the login page
 
   const { data: reports, error } = await db
     .from("incident_reports")
     .select("photo_path, id, title, category, description, incident_at, status, report_reviews(action, remarks, reviewed_at)")
-    .eq("user_id", user.id)
+    .eq("user_id", session.user.id)
     .order("created_at", { ascending: false })
     .order("reviewed_at", { referencedTable: "report_reviews", ascending: false });
 

@@ -76,6 +76,31 @@ reasonForm.addEventListener("submit", async function (event) {
 
 document.querySelector("#cancel-reason").addEventListener("click", () => reasonDialog.close());
 
+// ---------- DELETING ----------
+async function deleteReport(report) {
+  if (!window.confirm(`Delete "${report.title}" forever? Its photo is deleted too. You can't undo this.`)) return;
+  showMessage(message, "Deleting...");
+
+  // The database checks that this person is an admin
+  const { data: photoPath, error } = await db.rpc("delete_report", { p_report_id: report.id });
+
+  if (error) {
+    showMessage(message, error.message, "error");
+    return;
+  }
+
+  let photoError = null;
+  if (photoPath) ({ error: photoError } = await db.storage.from(PHOTO_BUCKET).remove([photoPath]));
+
+  if (photoError) {
+    console.error(photoError);
+    showMessage(message, `"${report.title}" was deleted, but its photo was not.`, "error");
+  } else {
+    showMessage(message, `"${report.title}" was deleted.`, "success");
+  }
+  loadReports();
+}
+
 // ---------- TABLE ----------
 function makeCell(...content) {
   const cell = make("td");
@@ -102,6 +127,12 @@ function makeRow(report) {
     button.addEventListener("click", () => startReview(report, action));
     buttons.append(button);
   }
+
+  const deleteButton = make("button", "button button-small button-delete", "Delete");
+  deleteButton.type = "button";
+  deleteButton.setAttribute("aria-label", `Delete ${report.title}`);
+  deleteButton.addEventListener("click", () => deleteReport(report));
+  buttons.append(deleteButton);
 
   const row = make("tr");
   row.append(
@@ -148,13 +179,17 @@ function showReports() {
 }
 
 async function loadReports() {
-  const user = await userReady;
-  if (!user || user.role !== "admin") return; // guard.js sends them away
+  if (!(await sessionReady)) return; // guard.js sends them to the login page
 
-  const { data, error } = await db
-    .from("incident_reports")
-    .select("photo_path, id, title, category, description, incident_at, latitude, longitude, status")
-    .order("created_at", { ascending: false });
+  // Get the user and the reports at the same time, which is faster
+  const [user, { data, error }] = await Promise.all([
+    userReady,
+    db
+      .from("incident_reports")
+      .select("photo_path, id, title, category, description, incident_at, latitude, longitude, status")
+      .order("created_at", { ascending: false }),
+  ]);
+  if (!user || user.role !== "admin") return; // guard.js sends them away
 
   if (error) {
     console.error(error);
